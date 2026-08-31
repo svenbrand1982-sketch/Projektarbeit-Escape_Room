@@ -8,6 +8,8 @@ namespace EscapeRoom
                            // Test 11.17 hochladen commit
                            // Test Commit und Push 11:25 Uhr
                            // Letzter Test 
+                           // 
+                           // Ich starte mal das Hauptprogramm un spiele ein bißchen mit rumn :-)  
     {
         
     }
