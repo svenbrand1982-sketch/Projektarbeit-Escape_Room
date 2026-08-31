@@ -3,7 +3,7 @@ using EscapeRoom;
 
 class Program
 {
-    static List<Raum> raeume = new List<Raum>();
+    static List<Raum> raeume = new List<Raum>();       
     static int aktuellerRaumIndex = 0;
     static Spieler spieler;
 
