@@ -177,8 +177,8 @@ class Program
                 else if (x == spieler.X && y == spieler.Y)
 
                 {
-                    Console.WriteLine("\u2620\uFE0F"); // ☠️ // P durch Totenkopf ersetzt :-)
-                    //Console.Write("P");
+                    Console.OutputEncoding = System.Text.Encoding.UTF8;
+                    Console.Write("\u2620\uFE0F"); // P wurde durch Totenkopf ersetzt Code ---> "\u2620\uFE0F"
                 }
                 else
                 {
