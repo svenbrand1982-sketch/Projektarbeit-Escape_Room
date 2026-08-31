@@ -1,4 +1,3 @@
-
 using System; // Importiert Standard-Systemfunktionen
 using Spectre.Console; // Importiert Spectre-Funktionen für Tastensteuerung
 
