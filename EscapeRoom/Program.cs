@@ -175,8 +175,10 @@ class Program
                         Console.Write("#");
                 }
                 else if (x == spieler.X && y == spieler.Y)
+
                 {
-                    Console.Write("P");
+                    Console.WriteLine("\u2620\uFE0F"); // ☠️ // P durch Totenkopf ersetzt :-)
+                    //Console.Write("P");
                 }
                 else
                 {
