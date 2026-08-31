@@ -178,7 +178,7 @@ class Program
 
                 {
                     Console.OutputEncoding = System.Text.Encoding.UTF8;
-                    Console.Write("\u2620\uFE0F"); // P wurde durch Totenkopf ersetzt Code ---> "\u2620\uFE0F"
+                    Console.Write("\u2620"); // P wurde durch Totenkopf ersetzt Code ---> "\u2620\uFE0F"
                 }
                 else
                 {
