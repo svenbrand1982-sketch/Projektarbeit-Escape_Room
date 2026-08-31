@@ -177,8 +177,8 @@ class Program
                 else if (x == spieler.X && y == spieler.Y)
 
                 {
-                    Console.OutputEncoding = System.Text.Encoding.UTF8; // Zeile wird für Emojicodierung benutzt
-                    Console.Write("\u2620"); // P wurde durch Totenkopf ersetzt Code ---> "\u2620\uFE0F"
+                   // Console.OutputEncoding = System.Text.Encoding.UTF8; // Zeile wird für Emojicodierung benutzt
+                    Console.Write("P"); // \u2620  P wurde durch Totenkopf ersetzt Code ---> "\u2620\uFE0F"
                 }
                 else
                 {
