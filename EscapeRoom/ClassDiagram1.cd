@@ -1,80 +1,52 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="EscapeRoom.Gegenstand" Collapsed="true">
-    <Position X="8.5" Y="0.75" Width="1.5" />
+    <Position X="10.5" Y="3.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAgAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAEAAAAAAAAgAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Gegenstand.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Raetsel" Collapsed="true">
+    <Position X="4.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAACAAAAAAAABAAAAAAAAAAAABAAAAABAAAAAAAAA=</HashCode>
+      <FileName>Raetsel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Raum" Collapsed="true">
+    <Position X="8.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAACAAAAAAgAQAACAAAAEAABAAAAAAAAA=</HashCode>
+      <FileName>Raum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Spieler" Collapsed="true">
+    <Position X="7.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAIAAAAQAAAAAAAAAAAAAAgAAYAA=</HashCode>
+      <FileName>Spieler.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Moebelstueck" Collapsed="true">
+    <Position X="9.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAgAAAAAAAAAAAAAQAQAAAAAAAAAAAAAAAYAA=</HashCode>
+      <FileName>Moebelstück.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Oberflaeche" Collapsed="true">
+    <Position X="11.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEACAAAAAAAAAAAIQAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Oberflaeche.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Inventar" Collapsed="true">
     <Position X="9.5" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAQAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAgAAAAAAAAAAABAAAAAAAEAAAAA=</HashCode>
       <FileName>Inventar.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Moebelstueck" Collapsed="true">
-    <Position X="8.5" Y="2.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAgAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAA6QA=</HashCode>
-      <FileName>Moebelstück.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.MultipleChoiceRaetsel" Collapsed="true">
-    <Position X="3.25" Y="3.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAEEACAAAAAAAAAA=</HashCode>
-      <FileName>MultipleChoiceRaetsel.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="Program" Collapsed="true">
-    <Position X="6.75" Y="2.75" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AIAAAAAAAAAAAgCAAAAAAAAAIAAgAAAAAAAgBAiAAEA=</HashCode>
-      <FileName>Program.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Raetsel" Collapsed="true">
-    <Position X="4.75" Y="2" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAABAAAAAgAAAAEAAAAAACAAAAAAAAAA=</HashCode>
-      <FileName>Raetsel.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Raum" Collapsed="true">
-    <Position X="10.25" Y="2.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAiAAAAAAAAQAACAAAAEAAgAAAAAAAAA=</HashCode>
-      <FileName>Raum.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Spieler" Collapsed="true">
-    <Position X="6.75" Y="4" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgAAYAA=</HashCode>
-      <FileName>Spieler.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Tuer" Collapsed="true">
-    <Position X="8.75" Y="3.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAYAA=</HashCode>
-      <FileName>Tuer.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Wortraetsel" Collapsed="true">
-    <Position X="4.75" Y="0.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAQAACAAAAAAAAAA=</HashCode>
-      <FileName>Wortraetsel.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="EscapeRoom.Zahlenraetsel" Collapsed="true">
-    <Position X="2.5" Y="2.25" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAABAAAAAEAAAAAACAAAAAAAAAA=</HashCode>
-      <FileName>Zahlenraetsel.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Font Name="Segoe UI" Size="9" />

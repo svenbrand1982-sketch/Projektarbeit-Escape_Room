@@ -1,36 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace EscapeRoom // Namensbereich des Projekts
+{ // Öffnet den Namensbereich
+    public class Moebelstueck // Repräsentiert ein Möbelstück auf dem Spielfeld
+    { // Öffnet die Klasse Moebelstueck
+        public string Name { get; private set; } // Name des Möbelstücks
+        public string Emoji { get; private set; } // Symbolische Darstellung auf der Karte (z. B. 🗄️)
+        public int X { get; private set; } // X-Koordinate auf dem Feld
+        public int Y { get; private set; } // Y-Koordinate auf dem Feld
+        public Gegenstand EnthaltenesItem { get; set; } // Gegenstand, der im Möbelstück versteckt ist
+        public Raetsel EnthaltenesRaetsel { get; set; } // Rätsel, das an diesem Möbelstück gelöst werden muss
 
-namespace EscapeRoom
-{
-    public class Moebelstueck
-    {
-        public char Symbol { get; private set; }
-        public string Name { get; private set; }
-        public int X { get; private set; }
-        public int Y { get; private set; }
-        public Gegenstand Inhalt { get; set; }
-        public List<Raetsel> RaetselListe { get; private set; }
-
-        public Moebelstueck(char symbol, string name, int x, int y, Gegenstand inhalt, List<Raetsel> raetselListe = null)
-        {
-            Symbol = symbol;
-            Name = name;
-            X = x;
-            Y = y;
-            Inhalt = inhalt;
-            RaetselListe = raetselListe ?? new List<Raetsel>();
-        }
-
-        public int GeloesteRaetselAnzahl()
-        {
-            int count = 0;
-            foreach (var r in RaetselListe)
-            {
-                if (r.IstGeloest) count++;
-            }
-            return count;
-        }
-    }
-}
+        // Konstruktor für ein Möbelstück
+        public Moebelstueck(string name, string emoji, int x, int y, Gegenstand item = null, Raetsel raetsel = null) // Erstellt ein Möbelstück
+        { // Öffnet den Konstruktor
+            Name = name; // Setzt den Namen
+            Emoji = emoji; // Setzt das Emoji
+            X = x; // Setzt die X-Position
+            Y = y; // Setzt die Y-Position
+            EnthaltenesItem = item; // Speichert das optionale Item
+            EnthaltenesRaetsel = raetsel; // Speichert das optionale Rätsel
+        } // Schließt den Konstruktor
+    } // Schließt die Klasse Moebelstueck
+} // Schließt den Namensbereich
