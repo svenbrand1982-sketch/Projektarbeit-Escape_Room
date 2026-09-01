@@ -1,21 +1,30 @@
-﻿namespace EscapeRoom // Namensbereich des Projekts
-{ // Öffnet den Namensbereich
-    public class Raetsel // Repräsentiert ein Rätsel im Raum
-    { // Öffnet die Klasse Raetsel
-        public int Stufe { get; private set; } // Nummer des Rätsels (1 bis 5)
-        public string Frage { get; private set; } // Die Rätselfrage
-        public string Antwort { get; private set; } // Die korrekte Lösung
-        public string BenoetigterGegenstand { get; private set; } // Gegenstand, der im Inventar sein muss (falls nötig)
-        public bool IstGeloest { get; set; } // Status, ob das Rätsel bereits gelöst wurde
+﻿// Datei: Raetsel.cs
+using System;
 
-        // Konstruktor für ein Rätsel
-        public Raetsel(int stufe, string frage, string antwort, string benoetigterGegenstand = null) // Erstellt ein Rätsel-Objekt
-        { // Öffnet den Konstruktor
-            Stufe = stufe; // Setzt die Stufe (1-5)
-            Frage = frage; // Setzt die Frage/Aufgabe
-            Antwort = antwort; // Setzt die Musterlösung
-            BenoetigterGegenstand = benoetigterGegenstand; // Speichert den benötigten Gegenstand (kann null sein)
-            IstGeloest = false; // Startet ungelöst
-        } // Schließt den Konstruktor
-    } // Schließt die Klasse Raetsel
-} // Schließt den Namensbereich
+namespace EscapeRoom
+{
+    // Die Basisklasse ist 'abstract', da es "das eine" Rätsel nicht gibt, 
+    // sondern immer nur konkrete Unterarten (Wort, Zahl, Code).
+    public abstract class Raetsel
+    {
+        public string Frage { get; set; }
+        public bool IstGeloest { get; set; }
+        public string BenoetigterGegenstand { get; set; }
+
+        // Eigenschaften für Bestrafungen
+        public int SchadenBeiFalsch { get; set; }
+        public string StrafText { get; set; }
+
+        public Raetsel(string frage, int schadenBeiFalsch, string strafText)
+        {
+            Frage = frage;
+            SchadenBeiFalsch = schadenBeiFalsch;
+            StrafText = strafText;
+            IstGeloest = false;
+        }
+
+        // Abstrakte Methode: Jede vererbte Klasse MUSS ihre eigene 
+        // Logik zur Überprüfung der Antwort bereitstellen.
+        public abstract bool PruefeAntwort(string eingabe);
+    }
+}
