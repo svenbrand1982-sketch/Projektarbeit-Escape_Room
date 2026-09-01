@@ -2,9 +2,9 @@
 
 namespace EscapeRoom
 {
-    public class Zahlenraetsel : Raetsel
+    public class Zahlenraetsel : Raetsel // Erbt von der Basisklasse Raetsel
     {
-        public int LoesungsZahl { get; set; }
+        public int LoesungsZahl { get; set; } // Die gesuchte Zahl
 
         public Zahlenraetsel(string frage, int loesungsZahl, int schadenBeiFalsch, string strafText)
             : base(frage, schadenBeiFalsch, strafText)
@@ -12,8 +12,10 @@ namespace EscapeRoom
             LoesungsZahl = loesungsZahl;
         }
 
+        // Überschreibt die Methode (Polymorphie)
         public override bool PruefeAntwort(string eingabe)
         {
+            // Konvertiert die Eingabe in eine Zahl und prüft sie
             if (int.TryParse(eingabe.Trim(), out int eingabeZahl))
             {
                 return eingabeZahl == LoesungsZahl;

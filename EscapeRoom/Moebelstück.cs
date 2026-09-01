@@ -1,17 +1,17 @@
 ﻿namespace EscapeRoom
 {
-    public class Moebelstueck
+    public class Moebelstueck // Interaktives Element im Raum
     {
         public string Name { get; set; }
         public string Beschreibung { get; set; }
-        public char Symbol { get; set; }
+        public string Symbol { get; set; } // Emoji für das Spielfeld
         public int XPosition { get; set; }
         public int YPosition { get; set; }
 
-        public Gegenstand EnthaltenesItem { get; set; }
-        public Raetsel EnthaltenesRaetsel { get; set; }
+        public Gegenstand EnthaltenesItem { get; set; } // Assoziation
+        public Raetsel EnthaltenesRaetsel { get; set; } // Assoziation zum Rätsel
 
-        public Moebelstueck(string name, string beschreibung, char symbol, int x, int y)
+        public Moebelstueck(string name, string beschreibung, string symbol, int x, int y)
         {
             Name = name;
             Beschreibung = beschreibung;

@@ -1,6 +1,6 @@
 ﻿namespace EscapeRoom
 {
-    public class Gegenstand
+    public class Gegenstand // Klasse für aufsammelbare Items
     {
         public string Name { get; set; }
         public string Beschreibung { get; set; }

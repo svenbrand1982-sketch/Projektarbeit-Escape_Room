@@ -1,57 +1,169 @@
 using System;
+using Spectre.Console;
 
 namespace EscapeRoom
 {
-    class Program
+    internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("=== ESCAPE ROOM SPIEL ===");
-            Console.Write("Gib deinen Spielernamen ein: ");
-            string name = Console.ReadLine();
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-            Spielsteuerung spiel = new Spielsteuerung(name);
+            // Startabfrage über Spectre.Console
+            string spielerName = AnsiConsole.Ask<string>("[bold yellow]Gib deinen Spielernamen ein:[/] ");
+            Spielsteuerung spielsteuerung = new Spielsteuerung(spielerName);
 
-            bool laeuft = true;
-            while (laeuft)
+            bool spielLaeuft = true;
+
+            while (spielLaeuft && !spielsteuerung.AlleRaeumeGeloest)
             {
-                Console.WriteLine("\n--------------------------------------------------");
-                Console.WriteLine($"Raum: {spiel.AktuellerRaum.Name} | LP: {spiel.AktuellerSpieler.Lebenspunkte}/100");
-                Console.WriteLine("Vorhandene Möbelstücke:");
+                Raum aktuellerRaum = spielsteuerung.AktuellerRaum;
+                Spieler spieler = spielsteuerung.AktuellerSpieler;
 
-                for (int i = 0; i < spiel.AktuellerRaum.MoebelListe.Count; i++)
+                // UI zeichnen
+                Benutzeroberflaeche.ZeichneKopfzeile(aktuellerRaum.Name, spielsteuerung.AktuellerRaumIndex + 1, spieler.Lebenspunkte);
+                Benutzeroberflaeche.ZeichneSpielfeld(aktuellerRaum, spieler);
+                Benutzeroberflaeche.ZeigeInventar(spieler.SpielInventar);
+
+                Moebelstueck aktuellesMoebel = aktuellerRaum.HoleMoebelAnPosition(spieler.XPosition, spieler.YPosition);
+                if (aktuellesMoebel != null)
                 {
-                    var m = spiel.AktuellerRaum.MoebelListe[i];
-                    string status = (m.EnthaltenesRaetsel != null && m.EnthaltenesRaetsel.IstGeloest) ? "[Gelöst]" : "[Offen]";
-                    Console.WriteLine($"  {i + 1}. {m.Name} {status}");
+                    Benutzeroberflaeche.ZeigeNachricht($"Du stehst vor: {aktuellesMoebel.Symbol} {aktuellesMoebel.Name} - {aktuellesMoebel.Beschreibung}", "bold cyan");
                 }
 
-                Console.WriteLine("\nAktionen:");
-                Console.WriteLine("  1-X: Möbelstück untersuchen / Rätsel lösen");
-                Console.WriteLine("  N  : In den nächsten Raum gehen (Tür)");
-                Console.WriteLine("  Q  : Spiel beenden");
-                Console.Write("Auswahl: ");
+                Benutzeroberflaeche.ZeigeNachricht("\nSteuerung: [yellow]W, A, S, D[/] Bewegen | [yellow]E[/] Interagieren | [red]Q[/] Beenden", "white");
 
-                string eingabe = Console.ReadLine().Trim().ToUpper();
+                ConsoleKeyInfo tastenEingabe = Console.ReadKey(true);
 
-                if (eingabe == "Q")
+                switch (tastenEingabe.Key)
                 {
-                    laeuft = false;
+                    case ConsoleKey.W:
+                    case ConsoleKey.UpArrow:
+                        spieler.Bewegen(0, -1, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        break;
+                    case ConsoleKey.S:
+                    case ConsoleKey.DownArrow:
+                        spieler.Bewegen(0, 1, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        break;
+                    case ConsoleKey.A:
+                    case ConsoleKey.LeftArrow:
+                        spieler.Bewegen(-1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        break;
+                    case ConsoleKey.D:
+                    case ConsoleKey.RightArrow:
+                        spieler.Bewegen(1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        break;
+                    case ConsoleKey.E:
+                        if (aktuellesMoebel != null)
+                        {
+                            VerarbeiteInteraktion(aktuellesMoebel, spieler, spielsteuerung, ref spielLaeuft);
+                        }
+                        else
+                        {
+                            Benutzeroberflaeche.ZeigeNachricht("Hier ist nichts zum Untersuchen.", "grey");
+                            Benutzeroberflaeche.WarteAufTastendruck();
+                        }
+                        break;
+                    case ConsoleKey.Q:
+                        spielLaeuft = false;
+                        break;
                 }
-                else if (eingabe == "N")
+            }
+
+            AnsiConsole.Clear();
+            if (spielsteuerung.AlleRaeumeGeloest)
+            {
+                AnsiConsole.Write(new FigletText("Gewonnen!").Color(Color.Green));
+                Benutzeroberflaeche.ZeigeNachricht("Du hast alle Räume erfolgreich gemeistert und bist entkommen!", "bold green");
+            }
+            else
+            {
+                Benutzeroberflaeche.ZeigeNachricht("Spiel beendet.", "yellow");
+            }
+        }
+
+        // Interaktions- und Rätsellogik mit Schadensabzug
+        private static void VerarbeiteInteraktion(Moebelstueck moebel, Spieler spieler, Spielsteuerung spielsteuerung, ref bool spielLaeuft)
+        {
+            AnsiConsole.Clear();
+            Benutzeroberflaeche.ZeigeNachricht($"=== UNTERSUCHE: {moebel.Symbol} {moebel.Name} ===", "bold yellow");
+
+            if (moebel.Name.Contains("Tuer") || moebel.Name.Contains("Ausgang"))
+            {
+                if (spielsteuerung.AktuellerRaum.AlleRaetselGeloest())
                 {
-                    spiel.NaechsterRaum();
-                }
-                else if (int.TryParse(eingabe, out int auswahl) && auswahl >= 1 && auswahl <= spiel.AktuellerRaum.MoebelListe.Count)
-                {
-                    var gewaehltesMoebel = spiel.AktuellerRaum.MoebelListe[auswahl - 1];
-                    spiel.InteragiereMitMoebel(gewaehltesMoebel);
+                    Benutzeroberflaeche.ZeigeNachricht("Alle Rätsel gelöst! Du öffnest die Tür...", "bold green");
+                    Benutzeroberflaeche.WarteAufTastendruck();
+                    bool naechsterRaumErfolgreich = spielsteuerung.GeheZuNaechstemRaum();
+                    if (!naechsterRaumErfolgreich && spielsteuerung.AlleRaeumeGeloest)
+                    {
+                        spielLaeuft = false;
+                    }
                 }
                 else
                 {
-                    Console.WriteLine("Ungültige Eingabe!");
+                    Benutzeroberflaeche.ZeigeNachricht("Die Tür ist verschlossen! Du musst erst alle Rätsel in diesem Raum lösen.", "red");
+                    Benutzeroberflaeche.WarteAufTastendruck();
+                }
+                return;
+            }
+
+            if (moebel.EnthaltenesRaetsel != null)
+            {
+                if (moebel.EnthaltenesRaetsel.IstGeloest)
+                {
+                    Benutzeroberflaeche.ZeigeNachricht("Dieses Rätsel wurde bereits gelöst.", "grey");
+                }
+                else
+                {
+                    AnsiConsole.MarkupLine($"\n[bold cyan]Rätsel:[/] {moebel.EnthaltenesRaetsel.Frage}");
+                    string eingabe = Benutzeroberflaeche.LeseEingabe("Deine Antwort");
+
+                    // Polymorpher Aufruf von PruefeAntwort
+                    if (moebel.EnthaltenesRaetsel.PruefeAntwort(eingabe))
+                    {
+                        Benutzeroberflaeche.ZeigeNachricht("RICHTIG! Das Rätsel ist gelöst.", "bold green");
+                        moebel.EnthaltenesRaetsel.IstGeloest = true;
+
+                        if (moebel.EnthaltenesItem != null)
+                        {
+                            spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
+                            Benutzeroberflaeche.ZeigeNachricht($"Gegenstand erhalten: {moebel.EnthaltenesItem.Name} - {moebel.EnthaltenesItem.Beschreibung}", "green");
+                            moebel.EnthaltenesItem = null;
+                        }
+                    }
+                    else
+                    {
+                        Benutzeroberflaeche.ZeigeNachricht("FALSCH!", "bold red");
+                        Benutzeroberflaeche.ZeigeNachricht(moebel.EnthaltenesRaetsel.StrafText, "red");
+
+                        // Lebenspunkte abziehen
+                        spieler.Lebenspunkte -= moebel.EnthaltenesRaetsel.SchadenBeiFalsch;
+                        Benutzeroberflaeche.ZeigeNachricht($"Schaden erlitten: -{moebel.EnthaltenesRaetsel.SchadenBeiFalsch} LP | Verbleibend: {spieler.Lebenspunkte} LP", "yellow");
+
+                        if (spieler.Lebenspunkte <= 0)
+                        {
+                            AnsiConsole.Clear();
+                            AnsiConsole.Write(new FigletText("Game Over").Color(Color.Red));
+                            Benutzeroberflaeche.ZeigeNachricht("Du bist deinen Verletzungen erlegen...", "bold red");
+                            Benutzeroberflaeche.WarteAufTastendruck();
+                            Environment.Exit(0);
+                        }
+                    }
                 }
             }
+            else
+            {
+                Benutzeroberflaeche.ZeigeNachricht("Hier gibt es kein Rätsel.", "grey");
+                if (moebel.EnthaltenesItem != null)
+                {
+                    spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
+                    Benutzeroberflaeche.ZeigeNachricht($"Gegenstand gefunden: {moebel.EnthaltenesItem.Name}", "green");
+                    moebel.EnthaltenesItem = null;
+                }
+            }
+
+            Benutzeroberflaeche.WarteAufTastendruck();
         }
     }
 }

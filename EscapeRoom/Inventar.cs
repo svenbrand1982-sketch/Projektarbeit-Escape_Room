@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace EscapeRoom
 {
-    public class Inventar
+    public class Inventar // Verwaltet die Gegenstände des Spielers
     {
         public List<Gegenstand> GegenstandsListe { get; set; }
 
@@ -14,11 +14,13 @@ namespace EscapeRoom
 
         public void Hinzufuegen(Gegenstand item)
         {
-            GegenstandsListe.Add(item);
-            Console.WriteLine($"[Inventar] {item.Name} wurde hinzugefügt.");
+            if (item != null)
+            {
+                GegenstandsListe.Add(item);
+            }
         }
 
-        public bool Enthaelat(string name)
+        public bool Enthaelt(string name)
         {
             return GegenstandsListe.Exists(g => g.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }

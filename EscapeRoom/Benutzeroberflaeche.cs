@@ -1,105 +1,112 @@
-﻿using System; // Importiert grundlegende System-Funktionen
-using Spectre.Console; // Importiert Spectre.Console für Konsolenausgaben
+﻿using System;
+using Spectre.Console;
 
-namespace EscapeRoom // Namensbereich des Projekts
+namespace EscapeRoom
 {
-    public static class Benutzeroberflaeche // Statische Klasse zur Handhabung der Visualisierung
+    public static class Benutzeroberflaeche // Statische Klasse für Konsolen-Grafik mit Spectre.Console
     {
-        // Zeichnet den oberen Titelbereich
-        public static void ZeichneKopfzeile(string raumName, int raumNummer)
+        public static void ZeichneKopfzeile(string raumName, int raumNummer, int lebenspunkte)
         {
-            AnsiConsole.Clear(); // Leert die Konsolenanzeige
-            var titelText = new FigletText("Escape Room").Color(Color.Red); // Erzeugt großen ASCII-Titel in Rot
-            var untertitel = new Rule($"[yellow]Raum {raumNummer}: {raumName}[/]"); // Erstellt Trennlinie mit Raum-Info
-            untertitel.LeftJustified(); // Richtet die Trennlinie linksbündig aus
+            AnsiConsole.Clear();
+            var titelText = new FigletText("Escape Room").Color(Color.Red);
+            AnsiConsole.Write(titelText);
 
-            AnsiConsole.Write(titelText); // Gibt den ASCII-Titel aus
-            AnsiConsole.Write(untertitel); // Gibt die Trennlinie aus
-            AnsiConsole.WriteLine(); // Schreibt eine Leerzeile
+            var grid = new Grid();
+            grid.AddColumn();
+            grid.AddColumn();
+            grid.AddRow($"[yellow]Raum {raumNummer}: {raumName}[/]", $"[bold red]❤️ Lebenspunkte: {lebenspunkte}/100[/]");
+
+            var panel = new Panel(grid)
+            {
+                Border = BoxBorder.Rounded,
+                Padding = new Padding(1, 1)
+            };
+            AnsiConsole.Write(panel);
         }
 
-        // Zeichnet das 2D-Spielfeld
         public static void ZeichneSpielfeld(Raum raum, Spieler spieler)
         {
-            var tabelle = new Table().NoBorder(); // Erstellt eine rahmenlose Tabelle für das Spielfeld
+            var tabelle = new Table().Border(TableBorder.Rounded);
 
-            for (int x = 0; x < raum.Breite; x++) // Schleife für die Spaltenbreite
+            for (int x = 0; x < raum.Breite; x++)
             {
-                tabelle.AddColumn(new TableColumn("").Centered()); // Fügt zentrierte Spalten hinzu
+                tabelle.AddColumn(new TableColumn("").Centered());
             }
 
-            for (int y = 0; y < raum.Hoehe; y++) // Schleife für die Zeilenhöhe
+            for (int y = 0; y < raum.Hoehe; y++)
             {
-                string[] zeile = new string[raum.Breite]; // Array für die Symbole der aktuellen Zeile
-                for (int x = 0; x < raum.Breite; x++) // Schleife für die Positionen in der Zeile
+                string[] zeile = new string[raum.Breite];
+                for (int x = 0; x < raum.Breite; x++)
                 {
-                    if (spieler.XPosition == x && spieler.YPosition == y) // Steht der Spieler an dieser Position?
+                    if (spieler.XPosition == x && spieler.YPosition == y)
                     {
-                        zeile[x] = "[bold green]🧙[/]"; // Zeichnet die Spielerfigur
+                        zeile[x] = "[bold green]🧙[/]";
                     }
-                    else // Falls kein Spieler an dieser Position steht
+                    else
                     {
-                        Moebelstueck moebel = raum.HoleMoebelAnPosition(x, y); // Prüft auf Möbelstück
-                        zeile[x] = moebel != null ? moebel.Symbol : "[grey]⬛[/]"; // Zeigt Möbel-Symbol oder leeres Feld
+                        Moebelstueck moebel = raum.HoleMoebelAnPosition(x, y);
+                        if (moebel != null)
+                        {
+                            zeile[x] = moebel.Symbol;
+                        }
+                        else
+                        {
+                            zeile[x] = "[grey]⬛[/]";
+                        }
                     }
                 }
-                tabelle.AddRow(zeile); // Fügt die gefüllte Zeile der Spielfeld-Tabelle hinzu
+                tabelle.AddRow(zeile);
             }
 
-            var raumPanel = new Panel(tabelle) // Packt das Spielfeld in ein optisches Panel
+            var raumPanel = new Panel(tabelle)
             {
-                Header = new PanelHeader($"[bold yellow] {raum.Name} [/]"), // Setzt die Überschrift des Panels
-                Border = BoxBorder.Rounded // Verleiht dem Panel abgerundete Ecken
+                Header = new PanelHeader("[bold yellow] Spielfeld [/]"),
+                Border = BoxBorder.Rounded
             };
 
-            AnsiConsole.Write(raumPanel); // Gibt das fertige Spielfeld aus
+            AnsiConsole.Write(raumPanel);
         }
 
-        // Stellt das Spieler-Inventar dar
         public static void ZeigeInventar(Inventar inventar)
         {
-            var tabelle = new Table().Border(TableBorder.Rounded); // Erstellt Tabelle mit abgerundetem Rahmen
-            tabelle.AddColumn("[yellow]Gegenstand[/]"); // Erstellt Spalte für den Namen
-            tabelle.AddColumn("[blue]Beschreibung[/]"); // Erstellt Spalte für die Beschreibung
+            var tabelle = new Table().Border(TableBorder.Square);
+            tabelle.AddColumn("[yellow]Gegenstand[/]");
+            tabelle.AddColumn("[blue]Beschreibung[/]");
 
-            if (inventar.GegenstandsListe.Count == 0) // Ist das Inventar leer?
+            if (inventar.GegenstandsListe.Count == 0)
             {
-                tabelle.AddRow("[italic grey]Leer[/]", "[italic grey]Keine Gegenstände vorhanden[/]"); // Hinweistext bei leerem Inventar
+                tabelle.AddRow("[italic grey]Leer[/]", "[italic grey]Keine Gegenstände[/]");
             }
-            else // Falls Gegenstände vorhanden sind
+            else
             {
-                foreach (var gegenstand in inventar.GegenstandsListe) // Iteriert durch alle Inventar-Gegenstände
+                foreach (var item in inventar.GegenstandsListe)
                 {
-                    tabelle.AddRow(gegenstand.Name, gegenstand.Beschreibung); // Fügt Gegenstand als Tabellenzeile hinzu
+                    tabelle.AddRow(item.Name, item.Beschreibung);
                 }
             }
 
-            var inventarPanel = new Panel(tabelle) // Verpackt die Inventar-Tabelle in ein Panel
+            var panel = new Panel(tabelle)
             {
-                Header = new PanelHeader("[bold green] Inventar [/]"), // Titel des Inventar-Panels
-                Border = BoxBorder.Square // Eckiger Rahmen für das Inventar
+                Header = new PanelHeader("[bold green] Inventar [/]"),
+                Border = BoxBorder.Rounded
             };
-
-            AnsiConsole.Write(inventarPanel); // Gibt das Inventar aus
+            AnsiConsole.Write(panel);
         }
 
-        // Hilfsmethode zur formatierten Textausgabe
         public static void ZeigeNachricht(string text, string farbe = "white")
         {
-            AnsiConsole.MarkupLine($"[{farbe}]{text}[/]"); // Gibt farbigen Markup-Text in der Konsole aus
+            AnsiConsole.MarkupLine($"[{farbe}]{text}[/]");
         }
 
-        // Liest Texteingaben des Spielers ein
         public static string LeseEingabe(string aufforderung)
         {
-            return AnsiConsole.Ask<string>($"[bold yellow]{aufforderung}[/]"); // Fragt nach einer Eingabe
+            return AnsiConsole.Ask<string>($"[bold yellow]{aufforderung}[/]");
         }
 
-        // Pausiert den Ablauf, bis eine Taste gedrückt wird
         public static void WarteAufTastendruck()
         {
-            AnsiConsole.MarkupLine("\n[grey]Drücke eine beliebige Taste zum Fortfahren...[/]"); // Hinweistext
-            Console.ReadKey(true); // Wartet auf einen Tastendruck, ohne das Zeichen anzuzeigen
+            AnsiConsole.MarkupLine("\n[grey]Drücke eine beliebige Taste zum Fortfahren...[/]");
+            Console.ReadKey(true);
         }
     }
 }
