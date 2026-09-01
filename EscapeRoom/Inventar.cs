@@ -1,24 +1,32 @@
-﻿using System.Collections.Generic; // Importiert List-Strukturen
+﻿using System; // Importiert grundlegende System-Funktionen
+using System.Collections.Generic; // Importiert generische Sammlungen wie List
 
 namespace EscapeRoom // Namensbereich des Projekts
-{ // Öffnet den Namensbereich
-    public class Inventar // Verwaltet die gesammelten Gegenstände des Spielers
-    { // Öffnet die Klasse Inventar
-        public List<Gegenstand> Gegenstaende { get; private set; } // Liste aller enthaltenen Gegenstände
+{
+    public class Inventar // Klasse zur Verwaltung des Spielerinventars (Beziehung 1:n zu Gegenstand)
+    {
+        public List<Gegenstand> GegenstandsListe { get; private set; } // Liste zur Speicherung der Gegenstände
 
-        public Inventar() // Konstruktor initialisiert die Liste
-        { // Öffnet den Konstruktor
-            Gegenstaende = new List<Gegenstand>(); // Erstellt eine leere Liste
-        } // Schließt den Konstruktor
+        // Konstruktor zum Initialisieren des Inventars
+        public Inventar()
+        {
+            GegenstandsListe = new List<Gegenstand>(); // Erstellt eine neue leere Liste für Gegenstände
+        }
 
-        public void Hinzufuegen(Gegenstand item) // Fügt einen Gegenstand hinzu
-        { // Öffnet die Methode Hinzufuegen
-            Gegenstaende.Add(item); // Speichert das Item in der Liste
-        } // Schließt die Methode Hinzufuegen
+        // Methode zum Hinzufügen eines Gegenstands ins Inventar
+        public void Hinzufuegen(Gegenstand gegenstand)
+        {
+            if (gegenstand != null) // Prüft, ob der übergebene Gegenstand vorhanden (nicht null) ist
+            {
+                GegenstandsListe.Add(gegenstand); // Fügt den Gegenstand der Liste hinzu
+            }
+        }
 
-        public bool Enthaelt(string gegenstandName) // Prüft, ob ein bestimmtes Item im Inventar liegt
-        { // Öffnet die Methode Enthaelt
-            return Gegenstaende.Exists(g => g.Name.Equals(gegenstandName, System.StringComparison.OrdinalIgnoreCase)); // Prüft ignoriert Groß-/Kleinschreibung
-        } // Schließt die Methode Enthaelt
-    } // Schließt die Klasse Inventar
-} // Schließt den Namensbereich
+        // Methode zur Überprüfung, ob ein bestimmter Gegenstand vorhanden ist
+        public bool Enthaelt(string gegenstandName)
+        {
+            // Durchsucht die Liste nach einem Gegenstand mit dem passenden Namen
+            return GegenstandsListe.Exists(g => g.Name.Equals(gegenstandName, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+}

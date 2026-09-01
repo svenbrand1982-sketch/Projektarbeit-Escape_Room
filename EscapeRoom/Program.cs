@@ -152,11 +152,11 @@ namespace EscapeRoom // Namensbereich des Projekts
 
             // ERSTELLUNG DER 5 AUFEINANDER FOLGENDEN RÄTSEL
             // Rätsel 1 (Benötigt Lupe)
-            Raetsel r1 = new Raetsel(1, "Welche Zahl ist auf dem Mikrochip eingeritzt? (Hinweis: Benutze die Lupe!)", "42", "Lupe"); // Stufe 1
+            Raetsel r1 = new Raetsel(1, "Du benutzt die Lupe und siehst ganz klein am rand die Zahl 42. Und die Worte : SESAM OEFFNE DICH)", "42", "Lupe"); // Stufe 1
             // Rätsel 2 (Reines Logikrätsel)
             Raetsel r2 = new Raetsel(2, "Wie viele Ecken hat ein Würfel?", "8"); // Stufe 2
             // Rätsel 3 (Benötigt UV-Taschenlampe)
-            Raetsel r3 = new Raetsel(3, "Welches Wort erscheint unter dem UV-Licht auf dem Bild?", "FREIHEIT", "UV-Taschenlampe"); // Stufe 3
+            Raetsel r3 = new Raetsel(3, "Du benutzt die UV Lampe und siehst das Wort: FREIHEIT", "FREIHEIT", "UV-Taschenlampe"); // Stufe 3
             // Rätsel 4 (Reines Worträtsel)
             Raetsel r4 = new Raetsel(4, "Was hat ein Herz, das nicht schlägt?", "Kartenhaus"); // Stufe 4
             // Rätsel 5 (Tür-Rätsel: Benötigt Hauptschlüssel & Code)
