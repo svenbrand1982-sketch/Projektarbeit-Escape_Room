@@ -1,28 +1,31 @@
-﻿using System.Collections.Generic; // Importiert List-Klassen
+﻿using System.Collections.Generic; // Importiert List-Funktionalität
 
 namespace EscapeRoom // Namensbereich des Projekts
-{ // Öffnet den Namensbereich
-    public class Raum // Repräsentiert den Spielraum inklusive Spielfeld und Objekten
-    { // Öffnet die Klasse Raum
+{
+    public class Raum // Klasse zur Darstellung eines Spielraums
+    {
         public string Name { get; private set; } // Name des Raums
-        public string Beschreibung { get; private set; } // Beschreibungstext
-        public int Breite { get; private set; } = 6; // Breite des Raums (Spalten)
-        public int Hoehe { get; private set; } = 6; // Höhe des Raums (Zeilen)
-        public List<Moebelstueck> Moebel { get; private set; } // Liste aller Möbelstücke
-        public int AktuelleRaetselStufe { get; set; } = 1; // Fortschritt: Welches Rätsel ist gerade an der Reihe (1-5)
+        public string Beschreibung { get; private set; } // Beschreibung der Raumaufgabe
+        public int Breite { get; private set; } // Breite des Raums (Standard: 6)
+        public int Hoehe { get; private set; } // Höhe des Raums (Standard: 6)
 
-        // Konstruktor initialisiert Möbel und Raumgrenzen
-        public Raum(string name, string beschreibung) // Erstellt ein Raum-Objekt
-        { // Öffnet den Konstruktor
-            Name = name; // Setzt den Raumnamen
-            Beschreibung = beschreibung; // Setzt die Raumbeschreibung
-            Moebel = new List<Moebelstueck>(); // Erzeugt eine leere Möbel-Liste
-        } // Schließt den Konstruktor
+        public List<Moebelstueck> MoebelListe { get; private set; } // Aggregation: Ein Raum enthält mehrere Möbelstücke
 
-        // Findet ein Möbelstück an einer konkreten Position
-        public Moebelstueck HoleMoebelAnPosition(int x, int y) // Liefert das Möbelstück an (x,y) zurück
-        { // Öffnet die Methode HoleMoebelAnPosition
-            return Moebel.Find(m => m.X == x && m.Y == y); // Sucht in der Liste nach den Koordinaten
-        } // Schließt die Methode HoleMoebelAnPosition
-    } // Schließt die Klasse Raum
-} // Schließt den Namensbereich
+        // Konstruktor zur Erstellung eines Raums
+        public Raum(string name, string beschreibung, int breite = 6, int hoehe = 6)
+        {
+            Name = name; // Setzt den Raum-Namen
+            Beschreibung = beschreibung; // Setzt die Beschreibung
+            Breite = breite; // Setzt die Spielfeldbreite
+            Hoehe = hoehe; // Setzt die Spielfeldhöhe
+            MoebelListe = new List<Moebelstueck>(); // Initialisiert die Möbel-Liste
+        }
+
+        // Suche nach einem Möbelstück an einer bestimmten Koordinate
+        public Moebelstueck HoleMoebelAnPosition(int x, int y)
+        {
+            // Gibt das Möbelstück zurück, dessen Position mit den übergebenen Koordinaten übereinstimmt
+            return MoebelListe.Find(m => m.XPosition == x && m.YPosition == y);
+        }
+    }
+}

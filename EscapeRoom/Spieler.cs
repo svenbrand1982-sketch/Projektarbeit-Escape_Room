@@ -1,33 +1,41 @@
 ﻿namespace EscapeRoom // Namensbereich des Projekts
-{ // Öffnet den Namensbereich
-    public class Spieler // Repräsentiert die Spielfigur
-    { // Öffnet die Klasse Spieler
-        public string Name { get; private set; } // Name des Spielers
-        public int X { get; set; } // X-Position im Raum
-        public int Y { get; set; } // Y-Position im Raum
-        public Inventar SpielerInventar { get; private set; } // Das persönliche Inventar
+{
+    public class Spieler // Klasse zur Repräsentation des Spielers
+    {
+        public string Name { get; private set; } // Name des Spielers (Kapselung)
+        public int XPosition { get; private set; } // X-Koordinate des Spielers auf der Karte
+        public int YPosition { get; private set; } // Y-Koordinate des Spielers auf der Karte
 
-        // Konstruktor für den Spieler
-        public Spieler(string name, int startX, int startY) // Erstellt das Spieler-Objekt
-        { // Öffnet den Konstruktor
-            Name = name; // Setzt den Namen
-            X = startX; // Setzt die Start-X-Koordinate
-            Y = startY; // Setzt die Start-Y-Koordinate
-            SpielerInventar = new Inventar(); // Erzeugt ein leeres Inventar
-        } // Schließt den Konstruktor
+        public Inventar SpielInventar { get; private set; } // 1:1-Beziehung: Jeder Spieler besitzt ein Inventar
 
-        // Bewegungs-Methode für den Spieler
-        public void Bewegen(int dx, int dy, int maxBreite, int maxHoehe) // Verändert die Position innerhalb der Grenzen
-        { // Öffnet die Methode Bewegen
-            int neueX = X + dx; // Berechnet neue X-Koordinate
-            int neueY = Y + dy; // Berechnet neue Y-Koordinate
+        // Konstruktor für die Initialisierung des Spielers
+        public Spieler(string name, int startX, int startY)
+        {
+            Name = name; // Setzt den Namen des Spielers
+            XPosition = startX; // Setzt die Start-X-Koordinate
+            YPosition = startY; // Setzt die Start-Y-Koordinate
+            SpielInventar = new Inventar(); // Erzeugt ein neues Inventar für den Spieler
+        }
 
-            // Prüft Spielfeldränder
-            if (neueX >= 0 && neueX < maxBreite && neueY >= 0 && neueY < maxHoehe) // Stellt sicher, dass der Spieler im Raum bleibt
-            { // Öffnet den Gültigkeits-Zweig
-                X = neueX; // Zuweisung X
-                Y = neueY; // Zuweisung Y
-            } // Schließt den Gültigkeits-Zweig
-        } // Schließt die Methode Bewegen
-    } // Schließt die Klasse Spieler
-} // Schließt den Namensbereich
+        // Methode zum Neusetzen der Spielerposition (z. B. beim Raumwechsel)
+        public void PositionSetzen(int neuesX, int neuesY)
+        {
+            XPosition = neuesX; // Aktualisiert die X-Position
+            YPosition = neuesY; // Aktualisiert die Y-Position
+        }
+
+        // Methode zur Bewegung des Spielers innerhalb des Spielfelds
+        public void Bewegen(int deltaX, int deltaY, int raumBreite, int raumHoehe)
+        {
+            int zielX = XPosition + deltaX; // Berechnet die potenzielle neue X-Position
+            int zielY = YPosition + deltaY; // Berechnet die potenzielle neue Y-Position
+
+            // Prüft, ob die Zielposition innerhalb der Raumgrenzen liegt
+            if (zielX >= 0 && zielX < raumBreite && zielY >= 0 && zielY < raumHoehe)
+            {
+                XPosition = zielX; // Übernimmt die neue X-Position
+                YPosition = zielY; // Übernimmt die neue Y-Position
+            }
+        }
+    }
+}

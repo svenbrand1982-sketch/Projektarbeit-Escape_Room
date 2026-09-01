@@ -1,23 +1,24 @@
 ﻿namespace EscapeRoom // Namensbereich des Projekts
-{ // Öffnet den Namensbereich
-    public class Moebelstueck // Repräsentiert ein Möbelstück auf dem Spielfeld
-    { // Öffnet die Klasse Moebelstueck
+{
+    public class Moebelstueck // Klasse für interaktive Objekte im Raum
+    {
         public string Name { get; private set; } // Name des Möbelstücks
-        public string Emoji { get; private set; } // Symbolische Darstellung auf der Karte (z. B. 🗄️)
-        public int X { get; private set; } // X-Koordinate auf dem Feld
-        public int Y { get; private set; } // Y-Koordinate auf dem Feld
-        public Gegenstand EnthaltenesItem { get; set; } // Gegenstand, der im Möbelstück versteckt ist
-        public Raetsel EnthaltenesRaetsel { get; set; } // Rätsel, das an diesem Möbelstück gelöst werden muss
+        public string Symbol { get; private set; } // Anzeigesymbol (Emoji/Text) auf dem Spielfeld
+        public int XPosition { get; private set; } // X-Koordinate im Raum
+        public int YPosition { get; private set; } // Y-Koordinate im Raum
+        public Gegenstand EnthaltenesItem { get; set; } // Optionaler Gegenstand, der im Möbelstück liegt
 
-        // Konstruktor für ein Möbelstück
-        public Moebelstueck(string name, string emoji, int x, int y, Gegenstand item = null, Raetsel raetsel = null) // Erstellt ein Möbelstück
-        { // Öffnet den Konstruktor
+        public Raetsel EnthaltenesRaetsel { get; set; } // Schnittstelle zum Mitschüler: Das dazugehörige Rätsel
+
+        // Konstruktor zur Erstellung eines Möbelstücks
+        public Moebelstueck(string name, string symbol, int x, int y, Gegenstand item = null, Raetsel raetsel = null)
+        {
             Name = name; // Setzt den Namen
-            Emoji = emoji; // Setzt das Emoji
-            X = x; // Setzt die X-Position
-            Y = y; // Setzt die Y-Position
+            Symbol = symbol; // Setzt das Anzeigesymbol
+            XPosition = x; // Setzt die X-Position
+            YPosition = y; // Setzt die Y-Position
             EnthaltenesItem = item; // Speichert das optionale Item
             EnthaltenesRaetsel = raetsel; // Speichert das optionale Rätsel
-        } // Schließt den Konstruktor
-    } // Schließt die Klasse Moebelstueck
-} // Schließt den Namensbereich
+        }
+    }
+}
