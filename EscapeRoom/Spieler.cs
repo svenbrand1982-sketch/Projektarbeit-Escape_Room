@@ -1,41 +1,28 @@
-﻿namespace EscapeRoom // Namensbereich des Projekts
+﻿using System;
+
+namespace EscapeRoom
 {
-    public class Spieler // Klasse zur Repräsentation des Spielers
+    public class Spieler
     {
-        public string Name { get; private set; } // Name des Spielers (Kapselung)
-        public int XPosition { get; private set; } // X-Koordinate des Spielers auf der Karte
-        public int YPosition { get; private set; } // Y-Koordinate des Spielers auf der Karte
+        public string Name { get; set; }
+        public int Lebenspunkte { get; set; }
+        public int XPosition { get; set; }
+        public int YPosition { get; set; }
+        public Inventar SpielInventar { get; set; }
 
-        public Inventar SpielInventar { get; private set; } // 1:1-Beziehung: Jeder Spieler besitzt ein Inventar
-
-        // Konstruktor für die Initialisierung des Spielers
-        public Spieler(string name, int startX, int startY)
+        public Spieler(string name)
         {
-            Name = name; // Setzt den Namen des Spielers
-            XPosition = startX; // Setzt die Start-X-Koordinate
-            YPosition = startY; // Setzt die Start-Y-Koordinate
-            SpielInventar = new Inventar(); // Erzeugt ein neues Inventar für den Spieler
+            Name = name;
+            Lebenspunkte = 100; // Startet mit 100 HP
+            XPosition = 1;
+            YPosition = 1;
+            SpielInventar = new Inventar();
         }
 
-        // Methode zum Neusetzen der Spielerposition (z. B. beim Raumwechsel)
-        public void PositionSetzen(int neuesX, int neuesY)
+        public void Bewegen(int dx, int dy)
         {
-            XPosition = neuesX; // Aktualisiert die X-Position
-            YPosition = neuesY; // Aktualisiert die Y-Position
-        }
-
-        // Methode zur Bewegung des Spielers innerhalb des Spielfelds
-        public void Bewegen(int deltaX, int deltaY, int raumBreite, int raumHoehe)
-        {
-            int zielX = XPosition + deltaX; // Berechnet die potenzielle neue X-Position
-            int zielY = YPosition + deltaY; // Berechnet die potenzielle neue Y-Position
-
-            // Prüft, ob die Zielposition innerhalb der Raumgrenzen liegt
-            if (zielX >= 0 && zielX < raumBreite && zielY >= 0 && zielY < raumHoehe)
-            {
-                XPosition = zielX; // Übernimmt die neue X-Position
-                YPosition = zielY; // Übernimmt die neue Y-Position
-            }
+            XPosition += dx;
+            YPosition += dy;
         }
     }
 }

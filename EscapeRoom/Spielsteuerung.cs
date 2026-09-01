@@ -1,58 +1,193 @@
-﻿using System.Collections.Generic; // Importiert List-Funktionalität
+﻿using System;
+using System.Collections.Generic;
 
-namespace EscapeRoom // Namensbereich des Projekts
+namespace EscapeRoom
 {
-    public class Spielsteuerung // Verwaltung der Räume und des Spielablaufs
+    public class Spielsteuerung
     {
-        private List<Raum> raeumeListe; // Speichert die 3 Räume des Spiels
-        public int AktuellerRaumIndex { get; private set; } // Index des derzeit aktiven Raums
+        private List<Raum> raeumeListe;
+        public Raum AktuellerRaum { get; private set; }
+        public int AktuellerRaumIndex { get; private set; }
+        public Spieler AktuellerSpieler { get; private set; }
 
-        // Eigenschaft gibt den aktuell aktiven Raum zurück
-        public Raum AktuellerRaum => raeumeListe[AktuellerRaumIndex];
-
-        // Prüft, ob alle Räume erfolgreich absolviert wurden
-        public bool AlleRaeumeGeloest => AktuellerRaumIndex >= raeumeListe.Count;
-
-        // Konstruktor zum Starten der Spielsteuerung
-        public Spielsteuerung()
+        public Spielsteuerung(string spielerName)
         {
-            raeumeListe = new List<Raum>(); // Initialisiert die Raumliste
-            AktuellerRaumIndex = 0; // Startet beim ersten Raum (Index 0)
-            InitialisiereDreiRaeume(); // Erstellt die 3 Räume
+            AktuellerSpieler = new Spieler(spielerName);
+            raeumeListe = new List<Raum>();
+            AktuellerRaumIndex = 0;
+
+            InitialisiereRaeume();
+            AktuellerRaum = raeumeListe[AktuellerRaumIndex];
         }
 
-        // Methode zum Erstellen der 3 geforderten Räume
-        private void InitialisiereDreiRaeume()
+        private void InitialisiereRaeume()
         {
-            // --- RAUM 1 ---
-            Raum raum1 = new Raum("1. Bibliothek", "Finde den Schlüssel zur Speisekammer."); // Erstellt Raum 1
-            raum1.MoebelListe.Add(new Moebelstueck("Bücherregal", "📚", 2, 1, new Gegenstand("Lupe", "Eine vergrößernde Sehhilfe."))); // Platziert Bücherregal mit Lupe
-            raum1.MoebelListe.Add(new Moebelstueck("Holztür", "🚪", 5, 5)); // Platziert die Ausgangstür
-            raeumeListe.Add(raum1); // Fügt Raum 1 der Liste hinzu
+            // ==========================================
+            // RAUM 1: Die dunkle Bibliothek
+            // ==========================================
+            Raum raum1 = new Raum("Die dunkle Bibliothek", "Ein alter Raum voller Staub und Büchern.");
 
-            // --- RAUM 2 ---
-            Raum raum2 = new Raum("2. Geheimlabor", "Untersuche die Reagenzgläser."); // Erstellt Raum 2
-            raum2.MoebelListe.Add(new Moebelstueck("Schreibtisch", "🛏️", 1, 3, new Gegenstand("Schlüsselkarte", "Elektronischer Zugang."))); // Platziert Schreibtisch
-            raum2.MoebelListe.Add(new Moebelstueck("Stahltür", "🚪", 5, 5)); // Platziert die Tür von Raum 2
-            raeumeListe.Add(raum2); // Fügt Raum 2 der Liste hinzu
+            Moebelstueck schreibtisch = new Moebelstueck("Schreibtisch", "Ein schwerer Eichentisch.", 'S', 2, 2);
+            // HIER RÄTSEL 1 ANPASSEN: (Frage, Lösungswort, Schaden, Straftext)
+            schreibtisch.EnthaltenesRaetsel = new Wortraetsel(
+                "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
+                "Grün",
+                25,
+                "FALSCH! Eine versteckte Nadel sticht dich im Finger! (Arm tut weh)"
+            );
+            schreibtisch.EnthaltenesItem = new Gegenstand("Kupferschlüssel", "Ein kleiner alter Schlüssel.");
+            raum1.MoebelListe.Add(schreibtisch);
 
-            // --- RAUM 3 ---
-            Raum raum3 = new Raum("3. Haupttresor", "Der letzte Raum vor der Freiheit!"); // Erstellt Raum 3
-            raum3.MoebelListe.Add(new Moebelstueck("Tresor", "🔒", 3, 3)); // Platziert den Tresor
-            raum3.MoebelListe.Add(new Moebelstueck("Ausgangstür", "🚪", 5, 5)); // Platziert die finale Tür
-            raeumeListe.Add(raum3); // Fügt Raum 3 der Liste hinzu
+            Moebelstueck bücherregal = new Moebelstueck("Bücherregal", "Ein hohes Regal voller Wälzer.", 'B', 4, 3);
+            // HIER RÄTSEL 2 ANPASSEN: (Frage, Lösungszahl, Schaden, Straftext)
+            bücherregal.EnthaltenesRaetsel = new Zahlenraetsel(
+                "Wie viel ist 7 mal 8?",
+                56,
+                30,
+                "FALSCH! Eine Buchfalle schnappt zu und zerquetscht deine Hand!"
+            );
+            raum1.MoebelListe.Add(bücherregal);
+
+            raeumeListe.Add(raum1);
+
+            // ==========================================
+            // RAUM 2: Das Labor
+            // ==========================================
+            Raum raum2 = new Raum("Das Labor", "Überall stehen Reagenzgläser und flüssige Chemikalien.");
+
+            Moebelstueck chemieschrank = new Moebelstueck("Chemieschrank", "Ein verschlossener Glasschrank.", 'C', 1, 3);
+            // HIER RÄTSEL 3 ANPASSEN: (Frage, Lösungscode, Schaden, Straftext)
+            chemieschrank.EnthaltenesRaetsel = new Coderaetsel(
+                "Gib den 4-stelligen Sicherheitscode ein (Hinweis: 1234):",
+                "1234",
+                40,
+                "FALSCH! Säure verspritzt aus dem Schrank und verbrennt deine Haut!"
+            );
+            raum2.MoebelListe.Add(chemieschrank);
+
+            Moebelstueck seziertisch = new Moebelstueck("Seziertisch", "Ein kalter Metalltisch.", 'M', 3, 1);
+            // HIER RÄTSEL 4 ANPASSEN:
+            seziertisch.EnthaltenesRaetsel = new Wortraetsel(
+                "Was hat Augen, kann aber nicht sehen?",
+                "Kartoffel",
+                50,
+                "FALSCH! Ein Skalpell schnellt heraus und schlägt dir eine Wunde!"
+            );
+            raum2.MoebelListe.Add(seziertisch);
+
+            raeumeListe.Add(raum2);
+
+            // ==========================================
+            // RAUM 3: Der Ausgangsraum
+            // ==========================================
+            Raum raum3 = new Raum("Der Kerker-Ausgang", "Vor dir befindet sich das massive Eisentor ins Freie.");
+
+            Moebelstueck torsteuerung = new Moebelstueck("Tor-Konsole", "Das Bedienfeld für die große Tür.", 'K', 2, 4);
+            // HIER RÄTSEL 5 ANPASSEN:
+            torsteuerung.EnthaltenesRaetsel = new Coderaetsel(
+                "Welches Wort schützt das Tor? (Tipp: FREIHEIT)",
+                "FREIHEIT",
+                100,
+                "FALSCH! Sofortiger Fallbeil-Mechanismus! TOT!"
+            );
+            raum3.MoebelListe.Add(torsteuerung);
+
+            Moebelstueck schatztruhe = new Moebelstueck("Schatztruhe", "Eine goldene Kiste am Rand.", 'T', 4, 1);
+            // HIER RÄTSEL 6 ANPASSEN:
+            schatztruhe.EnthaltenesRaetsel = new Zahlenraetsel(
+                "Wie viele Räume musstest du durchqueren? (Zahl)",
+                3,
+                20,
+                "FALSCH! Giftpfeile schießen aus der Truhe!"
+            );
+            raum3.MoebelListe.Add(schatztruhe);
+
+            raeumeListe.Add(raum3);
         }
 
-        // Schaltet auf den nächsten Raum um
-        public bool NaechsterRaum(Spieler spieler)
+        public void InteragiereMitMoebel(Moebelstueck moebel)
         {
-            AktuellerRaumIndex++; // Erhöht den Raum-Index um 1
-            if (!AlleRaeumeGeloest) // Wenn noch ein Raum verfügbar ist
+            Console.WriteLine();
+            Console.WriteLine($"Du untersuchst: {moebel.Name}");
+            Console.WriteLine(moebel.Beschreibung);
+
+            if (moebel.EnthaltenesRaetsel != null)
             {
-                spieler.PositionSetzen(0, 0); // Platziert den Spieler wieder oben links (0,0)
-                return true; // Raumwechsel war erfolgreich
+                if (moebel.EnthaltenesRaetsel.IstGeloest)
+                {
+                    Console.WriteLine("--> Dieses Rätsel hast du bereits gelöst.");
+                }
+                else
+                {
+                    // Rätsel wird bearbeitet
+                    BearbeiteRaetsel(moebel.EnthaltenesRaetsel);
+
+                    // Falls Belohnung existiert und Rätsel jetzt gelöst ist
+                    if (moebel.EnthaltenesRaetsel.IstGeloest && moebel.EnthaltenesItem != null)
+                    {
+                        Console.WriteLine($"Du findest einen Gegenstand: {moebel.EnthaltenesItem.Name}!");
+                        AktuellerSpieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
+                        moebel.EnthaltenesItem = null;
+                    }
+                }
             }
-            return false; // Alle Räume wurden durchgespielt
+        }
+
+        private void BearbeiteRaetsel(Raetsel raetsel)
+        {
+            Console.WriteLine("\n--- RÄTSEL ---");
+            Console.WriteLine(raetsel.Frage);
+            Console.Write("Deine Antwort: ");
+            string eingabe = Console.ReadLine();
+
+            // Polymorpher Aufruf von PruefeAntwort!
+            if (raetsel.PruefeAntwort(eingabe))
+            {
+                Console.WriteLine(">>> RICHTIG! Das Rätsel ist gelöst. <<<\n");
+                raetsel.IstGeloest = true;
+            }
+            else
+            {
+                Console.WriteLine("\n>>> FALSCH! <<<");
+                Console.WriteLine(raetsel.StrafText);
+
+                // Lebenspunkte abziehen
+                AktuellerSpieler.Lebenspunkte -= raetsel.SchadenBeiFalsch;
+                Console.WriteLine($"Verlorene LP: -{raetsel.SchadenBeiFalsch} | Verbleibende LP: {AktuellerSpieler.Lebenspunkte}/100\n");
+
+                if (AktuellerSpieler.Lebenspunkte <= 0)
+                {
+                    Console.WriteLine("\n==========================================");
+                    Console.WriteLine(" GAME OVER - Du bist deinen Verletzungen erlegen.");
+                    Console.WriteLine("==========================================");
+                    Environment.Exit(0); // Spiel beenden
+                }
+            }
+        }
+
+        public void NaechsterRaum()
+        {
+            // Prüfen, ob alle Rätsel im aktuellen Raum gelöst wurden
+            if (!AktuellerRaum.AlleRaetselGeloest())
+            {
+                Console.WriteLine("\n[TÜR VERSCHLOSSEN] Du musst erst ALLE Rätsel in diesem Raum lösen, um weiterzukommen!");
+                return;
+            }
+
+            if (AktuellerRaumIndex < raeumeListe.Count - 1)
+            {
+                AktuellerRaumIndex++;
+                AktuellerRaum = raeumeListe[AktuellerRaumIndex];
+                Console.WriteLine($"\n--> Du gehst durch die Tür in den nächsten Raum: {AktuellerRaum.Name}!");
+            }
+            else
+            {
+                Console.WriteLine("\n==================================================");
+                Console.WriteLine(" HERZLICHEN GLÜCKWUNSCH! Du hast alle Rätsel gelöst");
+                Console.WriteLine(" und bist erfolgreich aus dem Escape Room entkommen!");
+                Console.WriteLine("==================================================");
+                Environment.Exit(0);
+            }
         }
     }
 }

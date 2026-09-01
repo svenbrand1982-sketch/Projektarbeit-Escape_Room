@@ -1,9 +1,7 @@
-﻿// Datei: Wortraetsel.cs
-using System;
+﻿using System;
 
 namespace EscapeRoom
 {
-    // Erbt von Raetsel
     public class Wortraetsel : Raetsel
     {
         public string LoesungsWort { get; set; }
@@ -14,11 +12,10 @@ namespace EscapeRoom
             LoesungsWort = loesungsWort;
         }
 
-        // Überschreibt die Methode der Basisklasse
         public override bool PruefeAntwort(string eingabe)
         {
-            // Ignoriert Leerzeichen am Rand und Groß-/Kleinschreibung
-            return eingabe.Trim().ToLower() == LoesungsWort.ToLower();
+            // Vergleicht ohne Rücksicht auf Groß-/Kleinschreibung
+            return eingabe.Trim().Equals(LoesungsWort, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

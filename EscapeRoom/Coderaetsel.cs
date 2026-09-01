@@ -1,9 +1,7 @@
-﻿// Datei: Coderaetsel.cs
-using System;
+﻿using System;
 
 namespace EscapeRoom
 {
-    // Erbt von Raetsel
     public class Coderaetsel : Raetsel
     {
         public string LoesungsCode { get; set; }
@@ -14,10 +12,9 @@ namespace EscapeRoom
             LoesungsCode = loesungsCode;
         }
 
-        // Überschreibt die Methode der Basisklasse
         public override bool PruefeAntwort(string eingabe)
         {
-            // Bei Codes (z.B. "1-A-3-B") wollen wir exakte Übereinstimmung
+            // Bei Codes genauer String-Vergleich
             return eingabe.Trim() == LoesungsCode;
         }
     }

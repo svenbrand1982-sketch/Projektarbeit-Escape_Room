@@ -1,32 +1,26 @@
-﻿using System; // Importiert grundlegende System-Funktionen
-using System.Collections.Generic; // Importiert generische Sammlungen wie List
+﻿using System;
+using System.Collections.Generic;
 
-namespace EscapeRoom // Namensbereich des Projekts
+namespace EscapeRoom
 {
-    public class Inventar // Klasse zur Verwaltung des Spielerinventars (Beziehung 1:n zu Gegenstand)
+    public class Inventar
     {
-        public List<Gegenstand> GegenstandsListe { get; private set; } // Liste zur Speicherung der Gegenstände
+        public List<Gegenstand> GegenstandsListe { get; set; }
 
-        // Konstruktor zum Initialisieren des Inventars
         public Inventar()
         {
-            GegenstandsListe = new List<Gegenstand>(); // Erstellt eine neue leere Liste für Gegenstände
+            GegenstandsListe = new List<Gegenstand>();
         }
 
-        // Methode zum Hinzufügen eines Gegenstands ins Inventar
-        public void Hinzufuegen(Gegenstand gegenstand)
+        public void Hinzufuegen(Gegenstand item)
         {
-            if (gegenstand != null) // Prüft, ob der übergebene Gegenstand vorhanden (nicht null) ist
-            {
-                GegenstandsListe.Add(gegenstand); // Fügt den Gegenstand der Liste hinzu
-            }
+            GegenstandsListe.Add(item);
+            Console.WriteLine($"[Inventar] {item.Name} wurde hinzugefügt.");
         }
 
-        // Methode zur Überprüfung, ob ein bestimmter Gegenstand vorhanden ist
-        public bool Enthaelt(string gegenstandName)
+        public bool Enthaelat(string name)
         {
-            // Durchsucht die Liste nach einem Gegenstand mit dem passenden Namen
-            return GegenstandsListe.Exists(g => g.Name.Equals(gegenstandName, StringComparison.OrdinalIgnoreCase));
+            return GegenstandsListe.Exists(g => g.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

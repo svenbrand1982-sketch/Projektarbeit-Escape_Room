@@ -1,31 +1,33 @@
-﻿using System.Collections.Generic; // Importiert List-Funktionalität
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace EscapeRoom // Namensbereich des Projekts
+namespace EscapeRoom
 {
-    public class Raum // Klasse zur Darstellung eines Spielraums
+    public class Raum
     {
-        public string Name { get; private set; } // Name des Raums
-        public string Beschreibung { get; private set; } // Beschreibung der Raumaufgabe
-        public int Breite { get; private set; } // Breite des Raums (Standard: 6)
-        public int Hoehe { get; private set; } // Höhe des Raums (Standard: 6)
+        public string Name { get; set; }
+        public string Beschreibung { get; set; }
+        public List<Moebelstueck> MoebelListe { get; set; }
 
-        public List<Moebelstueck> MoebelListe { get; private set; } // Aggregation: Ein Raum enthält mehrere Möbelstücke
-
-        // Konstruktor zur Erstellung eines Raums
-        public Raum(string name, string beschreibung, int breite = 6, int hoehe = 6)
+        public Raum(string name, string beschreibung)
         {
-            Name = name; // Setzt den Raum-Namen
-            Beschreibung = beschreibung; // Setzt die Beschreibung
-            Breite = breite; // Setzt die Spielfeldbreite
-            Hoehe = hoehe; // Setzt die Spielfeldhöhe
-            MoebelListe = new List<Moebelstueck>(); // Initialisiert die Möbel-Liste
+            Name = name;
+            Beschreibung = beschreibung;
+            MoebelListe = new List<Moebelstueck>();
         }
 
-        // Suche nach einem Möbelstück an einer bestimmten Koordinate
-        public Moebelstueck HoleMoebelAnPosition(int x, int y)
+        // Prüft, ob alle Rätsel in diesem Raum gelöst sind
+        public bool AlleRaetselGeloest()
         {
-            // Gibt das Möbelstück zurück, dessen Position mit den übergebenen Koordinaten übereinstimmt
-            return MoebelListe.Find(m => m.XPosition == x && m.YPosition == y);
+            foreach (var moebel in MoebelListe)
+            {
+                if (moebel.EnthaltenesRaetsel != null && !moebel.EnthaltenesRaetsel.IstGeloest)
+                {
+                    return false; // Mindestens ein Rätsel ist noch ungelöst!
+                }
+            }
+            return true; // Alle Rätsel im Raum sind gelöst!
         }
     }
 }

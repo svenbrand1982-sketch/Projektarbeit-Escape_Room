@@ -1,24 +1,23 @@
-﻿namespace EscapeRoom // Namensbereich des Projekts
+﻿namespace EscapeRoom
 {
-    public class Moebelstueck // Klasse für interaktive Objekte im Raum
+    public class Moebelstueck
     {
-        public string Name { get; private set; } // Name des Möbelstücks
-        public string Symbol { get; private set; } // Anzeigesymbol (Emoji/Text) auf dem Spielfeld
-        public int XPosition { get; private set; } // X-Koordinate im Raum
-        public int YPosition { get; private set; } // Y-Koordinate im Raum
-        public Gegenstand EnthaltenesItem { get; set; } // Optionaler Gegenstand, der im Möbelstück liegt
+        public string Name { get; set; }
+        public string Beschreibung { get; set; }
+        public char Symbol { get; set; }
+        public int XPosition { get; set; }
+        public int YPosition { get; set; }
 
-        public Raetsel EnthaltenesRaetsel { get; set; } // Schnittstelle zum Mitschüler: Das dazugehörige Rätsel
+        public Gegenstand EnthaltenesItem { get; set; }
+        public Raetsel EnthaltenesRaetsel { get; set; }
 
-        // Konstruktor zur Erstellung eines Möbelstücks
-        public Moebelstueck(string name, string symbol, int x, int y, Gegenstand item = null, Raetsel raetsel = null)
+        public Moebelstueck(string name, string beschreibung, char symbol, int x, int y)
         {
-            Name = name; // Setzt den Namen
-            Symbol = symbol; // Setzt das Anzeigesymbol
-            XPosition = x; // Setzt die X-Position
-            YPosition = y; // Setzt die Y-Position
-            EnthaltenesItem = item; // Speichert das optionale Item
-            EnthaltenesRaetsel = raetsel; // Speichert das optionale Rätsel
+            Name = name;
+            Beschreibung = beschreibung;
+            Symbol = symbol;
+            XPosition = x;
+            YPosition = y;
         }
     }
 }

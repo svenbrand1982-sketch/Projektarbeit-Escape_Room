@@ -1,15 +1,14 @@
-﻿namespace EscapeRoom // Namensbereich des Projekts
+﻿namespace EscapeRoom
 {
-    public class Gegenstand // Klasse zur Repräsentation eines Gegenstands im Spiel
+    public class Gegenstand
     {
-        public string Name { get; private set; } // Eigenschaft für den Namen des Gegenstands (Kapselung)
-        public string Beschreibung { get; private set; } // Eigenschaft für die Beschreibung des Gegenstands
+        public string Name { get; set; }
+        public string Beschreibung { get; set; }
 
-        // Konstruktor zum Erstellen eines neuen Gegenstands
         public Gegenstand(string name, string beschreibung)
         {
-            Name = name; // Weist den übergebenen Namen der Eigenschaft zu
-            Beschreibung = beschreibung; // Weist die übergebene Beschreibung der Eigenschaft zu
+            Name = name;
+            Beschreibung = beschreibung;
         }
     }
 }
