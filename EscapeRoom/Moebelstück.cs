@@ -11,7 +11,7 @@
         public Gegenstand EnthaltenesItem { get; set; } // Assoziation
         public Raetsel EnthaltenesRaetsel { get; set; } // Assoziation zum Rätsel
 
-        public Moebelstueck(string name, string beschreibung, string symbol, int x, int y)
+        public Moebelstueck(string name, string beschreibung, string symbol, int x, int y) // Konsturktor + erwartete Parameter
         {
             Name = name;
             Beschreibung = beschreibung;
