@@ -1,9 +1,10 @@
 using System;
 using Spectre.Console;
 
-namespace EscapeRoom // Testrun Jens 13:25 Uhr
-{
-    internal class Program // Jens Test 2.9.26 13:32 Uhr
+namespace EscapeRoom // Kommentare zurück
+{                      
+                       
+    internal class Program 
     {
         static void Main(string[] args)
         {
