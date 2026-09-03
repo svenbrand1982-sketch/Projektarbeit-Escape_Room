@@ -22,7 +22,7 @@ namespace EscapeRoom // Kommentare zurück
                 Spieler spieler = spielsteuerung.AktuellerSpieler;
 
                 // UI zeichnen
-                Benutzeroberflaeche.ZeichneKopfzeile(aktuellerRaum.Name, spielsteuerung.AktuellerRaumIndex + 1, spieler.Lebenspunkte);
+                Benutzeroberflaeche.ZeichneKopfzeile(aktuellerRaum.Name, spielsteuerung.AktuellerRaumIndex + 1, spieler.Lebenspunkte, spieler.Name);
                 Benutzeroberflaeche.ZeichneSpielfeld(aktuellerRaum, spieler);
                 Benutzeroberflaeche.ZeigeInventar(spieler.SpielInventar);
 
