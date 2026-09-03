@@ -2,7 +2,7 @@
 
 namespace EscapeRoom
 {
-    public class Wortraetsel : Raetsel // Erbt von der Basisklasse Raetsel
+    public class Wortraetsel : Raetsel // Erbt von der abstrakten Basisklasse Raetsel
     {
         public string LoesungsWort { get; set; } // Das gesuchte Lösungswort
 
