@@ -6,14 +6,17 @@ namespace EscapeRoom
     {
         public string LoesungsWort { get; set; } // Das gesuchte Lösungswort
 
-        public Wortraetsel(string frage, string loesungsWort, int schadenBeiFalsch, string strafText)
-            : base(frage, schadenBeiFalsch, strafText)
+        public Wortraetsel(string frage, string loesungsWort, int schadenBeiFalsch, string strafText) // loesungswort wid direkt von der Property an den Konstruktor
+                                                                                                      // übergeben
+            : base(frage, schadenBeiFalsch, strafText)  // Über die Basisklasse werden frage,
+                                                        // schadenBeiFalsch, strafText übergeben 
+                                                        
         {
-            LoesungsWort = loesungsWort;
+            LoesungsWort = loesungsWort;                
         }
 
         // Überschreibt die Methode (Polymorphie)
-        public override bool PruefeAntwort(string eingabe)
+        public override bool PruefeAntwort(string eingabe)  
         {
             // Vergleicht den Text ohne Berücksichtigung von Groß-/Kleinschreibung
             return eingabe.Trim().Equals(LoesungsWort, StringComparison.OrdinalIgnoreCase);
