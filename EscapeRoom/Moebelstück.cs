@@ -8,6 +8,7 @@
         public int XPosition { get; set; }
         public int YPosition { get; set; }
 
+
         public Gegenstand EnthaltenesItem { get; set; } // Assoziation
         public Raetsel EnthaltenesRaetsel { get; set; } // Assoziation zum Rätsel
 
