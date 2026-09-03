@@ -5,16 +5,19 @@ namespace EscapeRoom
 {
     public static class Benutzeroberflaeche // Statische Klasse für Konsolen-Grafik mit Spectre.Console
     {
-        public static void ZeichneKopfzeile(string raumName, int raumNummer, int lebenspunkte)
+        public static void ZeichneKopfzeile(string raumName, int raumNummer, int lebenspunkte,string spielerName)
         {
             AnsiConsole.Clear();
-            var titelText = new FigletText("Escape Room").Color(Color.Red);
+            var titelText = new FigletText("Escape Room ").Color(Color.Red);
             AnsiConsole.Write(titelText);
 
             var grid = new Grid();
+            grid.AddColumn(); 
             grid.AddColumn();
-            grid.AddColumn();
-            grid.AddRow($"[yellow]Raum {raumNummer}: {raumName}[/]", $"[bold red]❤️ Lebenspunkte: {lebenspunkte}/100[/]");
+            grid.AddColumn(); 
+            grid.AddRow($"[yellow]Raum {raumNummer}: {raumName}[/]",
+                        $"[bold green]🧙 Spieler: {spielerName}[/]",
+                        $"[bold red]❤️ Lebenspunkte: {lebenspunkte}/100[/]");
 
             var panel = new Panel(grid)
             {
