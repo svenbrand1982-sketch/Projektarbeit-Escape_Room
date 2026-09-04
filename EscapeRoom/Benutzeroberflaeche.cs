@@ -33,7 +33,7 @@ namespace EscapeRoom
 
             for (int x = 0; x < raum.Breite; x++)
             {
-                tabelle.AddColumn(new TableColumn("").Centered());
+                tabelle.AddColumn(new TableColumn("--------").Centered());
             }
 
             for (int y = 0; y < raum.Hoehe; y++)
