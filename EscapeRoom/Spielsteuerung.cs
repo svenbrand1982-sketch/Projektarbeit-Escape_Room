@@ -21,7 +21,7 @@ namespace EscapeRoom
         private void InitialisiereRaeume()
         {
             // --- RAUM 1 ---
-            Raum raum1 = new Raum("1. Bibliothek", "Finde die Hinweise und löse die Rätsel.");
+            Raum raum1 = new Raum("Raum 1 Bibliothek", "Finde die Hinweise und löse die Rätsel.");
 
             var schreibtisch = new Moebelstueck("Schreibtisch", "Ein alter Holztisch.", "🛏️", 2, 1);
             schreibtisch.EnthaltenesRaetsel = new Wortraetsel("Welche Farbe entsteht aus Blau und Gelb?", "Grün", 25, "Falsch! Giftiger Dorn sticht zu!");
