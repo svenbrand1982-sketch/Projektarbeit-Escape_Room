@@ -117,7 +117,7 @@ namespace EscapeRoom // Kommentare zurück
                 }
                 else
                 {
-                    AnsiConsole.MarkupLine($"\n[bold cyan]Rätsel:[/] {moebel.EnthaltenesRaetsel.Frage}");
+                    AnsiConsole.MarkupLine($"\n[bold cyan]Rätsel:[/]{Markup.Escape(moebel.EnthaltenesRaetsel.Frage)}");
                     string eingabe = Benutzeroberflaeche.LeseEingabe("Deine Antwort");
 
                     // Polymorpher Aufruf von PruefeAntwort
@@ -141,6 +141,10 @@ namespace EscapeRoom // Kommentare zurück
                         // Lebenspunkte abziehen
                         spieler.Lebenspunkte -= moebel.EnthaltenesRaetsel.SchadenBeiFalsch;
                         Benutzeroberflaeche.ZeigeNachricht($"Schaden erlitten: -{moebel.EnthaltenesRaetsel.SchadenBeiFalsch} LP | Verbleibend: {spieler.Lebenspunkte} LP", "yellow");
+
+                        // WICHTIG: Hier anhalten, damit der Spieler den Text lesen kann!
+                        Benutzeroberflaeche.ZeigeNachricht("\nDrücke eine Taste, um fortzufahren...", "yellow");
+                        Benutzeroberflaeche.WarteAufTastendruck();
 
                         if (spieler.Lebenspunkte <= 0)
                         {

@@ -1,31 +1,28 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="EscapeRoom.Gegenstand">
-    <Position X="4.75" Y="4" Width="1.5" />
+    <Position X="1" Y="4" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAgAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Gegenstand.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Raetsel">
-    <Position X="4.75" Y="0.5" Width="1.5" />
+    <Position X="4.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BAAAAAAAAAAAAABAAAAAAAAAAEAAAAAgAAAAIAAAAAA=</HashCode>
       <FileName>Raetsel.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Raum">
-    <Position X="1.25" Y="3.25" Width="1.5" />
+    <Position X="3.25" Y="4" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAACAAgAQAACAAAAEAABAAAAIAAAA=</HashCode>
       <FileName>Raum.cs</FileName>
     </TypeIdentifier>
-    <ShowAsCollectionAssociation>
-      <Property Name="MoebelListe" />
-    </ShowAsCollectionAssociation>
   </Class>
   <Class Name="EscapeRoom.Spieler">
-    <Position X="6.5" Y="2" Width="1.5" />
+    <Position X="5.5" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IAAAAAAAAABAAAAABIEAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Spieler.cs</FileName>
@@ -45,56 +42,50 @@
       <Property Name="EnthaltenesRaetsel" />
     </ShowAsAssociation>
   </Class>
-  <Class Name="EscapeRoom.Benutzeroberflaeche">
-    <Position X="11.75" Y="3.5" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAIAEACAAAAAAAAAACIAAAAAAIAAAAAAAAAAAAAA=</HashCode>
-      <FileName>Benutzeroberflaeche.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="EscapeRoom.Inventar">
-    <Position X="9.25" Y="4" Width="1.5" />
+    <Position X="8.25" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAQAAAAAAgAAAAAAAAAAAAAAAAAAAEAAAAA=</HashCode>
       <FileName>Inventar.cs</FileName>
     </TypeIdentifier>
-    <ShowAsCollectionAssociation>
-      <Property Name="GegenstandsListe" />
-    </ShowAsCollectionAssociation>
-  </Class>
-  <Class Name="EscapeRoom.Spielsteuerung">
-    <Position X="3.75" Y="6" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAgAAAAgAAAAIAAAAAAAACAAAAAAAAgAAAgAAgAEAAA=</HashCode>
-      <FileName>Spielsteuerung.cs</FileName>
-    </TypeIdentifier>
-    <ShowAsCollectionAssociation>
-      <Field Name="raeumeListe" />
-    </ShowAsCollectionAssociation>
   </Class>
   <Class Name="EscapeRoom.Program">
-    <Position X="7.75" Y="6.25" Width="1.5" />
+    <Position X="10.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAABAAAAAA=</HashCode>
       <FileName>Program.cs</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="EscapeRoom.Benutzeroberflaeche">
+    <Position X="12.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAEACAAAAAAAAAACIAAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Benutzeroberflaeche.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EscapeRoom.Spielsteuerung">
+    <Position X="12.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAQAgAAAAMAAAAAAAACAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>Spielsteuerung.cs</FileName>
+    </TypeIdentifier>
+  </Class>
   <Class Name="EscapeRoom.Zahlenraetsel">
-    <Position X="11" Y="0.75" Width="1.5" />
+    <Position X="8" Y="0.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAABAAAAAEAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Zahlenraetsel.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Wortraetsel">
-    <Position X="12.75" Y="0.5" Width="1.5" />
+    <Position X="9.75" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAQAAAAAAAAAAAAA=</HashCode>
       <FileName>Wortraetsel.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Coderaetsel">
-    <Position X="9.25" Y="1.25" Width="1.5" />
+    <Position X="6.25" Y="1.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAQ=</HashCode>
       <FileName>Coderaetsel.cs</FileName>
