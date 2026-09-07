@@ -24,12 +24,12 @@ namespace EscapeRoom
             Raum raum1 = new Raum("Raum 1 Bibliothek", "Finde die Hinweise und löse die Rätsel.");
 
             var schreibtisch = new Moebelstueck("Schreibtisch", "Ein alter Holztisch.", "🛏️", 2, 1);
-            schreibtisch.EnthaltenesRaetsel = new Wortraetsel("Wie nennt man das Prinzip in der OOP, bei dem interne Daten einer Klasse vor dem Zugriff von außen versteckt werden?", "Kapselung", 25, "Falsch! Giftiger Dorn sticht zu!");
-            schreibtisch.EnthaltenesItem = new Gegenstand("Lupe", "Vergrößert winzige Details.");
+            schreibtisch.EnthaltenesRaetsel = new Wortraetsel("In welcher Programmiersprache haben wir die Projekte entwickelt?", "C#", 100, "Falsch! Die Decke fällt dir auf den Kopf!");
+            schreibtisch.EnthaltenesItem = new Gegenstand("Buch", "Binär zu Dezimal");
             raum1.MoebelListe.Add(schreibtisch);
 
             var buecherregal = new Moebelstueck("Bücherregal", "Ein verstaubtes Regal.", "📚", 4, 3);
-            buecherregal.EnthaltenesRaetsel = new Zahlenraetsel("An den Ketten eines Gefangenen hängt ein Schloss mit einer Binärzahl: Das verstaubte Display zeigt 1010. Welcher Dezimalwert knackt das Schloss??", 10, 30, "Falsch! Das Regal kippt auf deinen Arm!");
+            buecherregal.EnthaltenesRaetsel = new Zahlenraetsel("An den Ketten eines Gefangenen hängt ein Schloss mit einer Binärzahl: Das verstaubte Display zeigt 1010. Welcher Dezimalwert knackt das Schloss??", 10, 60, "Falsch! Das Regal kippt auf deinen Arm!");
             raum1.MoebelListe.Add(buecherregal);
 
             var tuer1 = new Moebelstueck("Tuer", "Der Ausgang zu Raum 2.", "🚪", 5, 5);
@@ -61,7 +61,7 @@ namespace EscapeRoom
             raum3.MoebelListe.Add(tresor);
 
             var truhe = new Moebelstueck("Computer", "High End.", "💻", 1, 1);
-            truhe.EnthaltenesRaetsel = new Zahlenraetsel("Ein Krypta-Schloss prüft den Restwert: int restWert = 17 % 5; Wie lautet die Zahl im Schloss-Display?", 2, 30, "Falsch! Giftpfeile treffen dich!");
+            truhe.EnthaltenesRaetsel = new Zahlenraetsel("Wieviele Räume hat das Spiel?", 3, 30, "Falsch! Giftpfeile treffen dich!");
             raum3.MoebelListe.Add(truhe);
 
             var tuer3 = new Moebelstueck("Ausgang", "Der Weg nach draußen.", "🚪", 5, 5);

@@ -50,21 +50,21 @@
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Program">
-    <Position X="14.25" Y="4.75" Width="1.5" />
+    <Position X="10.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAABAAAAAA=</HashCode>
       <FileName>Program.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Benutzeroberflaeche">
-    <Position X="12.25" Y="5.75" Width="1.5" />
+    <Position X="12.5" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAIAEACAAAAAAAAAACIAAAAAAIAAAAAAAAAAAAAA=</HashCode>
       <FileName>Benutzeroberflaeche.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="EscapeRoom.Spielsteuerung">
-    <Position X="14" Y="1" Width="1.5" />
+    <Position X="12.5" Y="1" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAgAAQAgAAAAMAAAAAAAACAAAAAAAAgAAAAAAAAAAAA=</HashCode>
       <FileName>Spielsteuerung.cs</FileName>
