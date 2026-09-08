@@ -1,12 +1,12 @@
 ﻿namespace EscapeRoom
 {
-    public class Moebelstueck // Interaktives Element im Raum
+    public class Moebelstueck // Repräsentiert ein interaktives Objekt auf dem Spielfeld
     {
-        public string Name { get; set; }
-        public string Beschreibung { get; set; }
-        public string Symbol { get; set; } // Emoji für das Spielfeld
-        public int XPosition { get; set; }
-        public int YPosition { get; set; }
+        public string Name { get; set; }    // Name des Möbelstücks (z.B. "Schreibtisch")
+        public string Beschreibung { get; set; }  // Beschreibungstext beim Untersuchen
+        public string Symbol { get; set; } // Emoji-Visualisierung für das Spielfeld
+        public int XPosition { get; set; } // X-Koordinate auf dem Raum-Gitter
+        public int YPosition { get; set; } // Y-Koordinate auf dem Raum-Gitter
 
 
         public Gegenstand EnthaltenesItem { get; set; } // Assoziation
@@ -16,13 +16,13 @@
         // Er erwartet 5 Parameter als Eingabe: Name, Beschreibung, Symbol (Emoji) und die X/Y-Koordinaten.
         public Moebelstueck(string name, string beschreibung, string symbol, int x, int y)
         {
-            // Weist dem Property "Name" des Objekts den übergebenen Wert "name" zu.
+            // Weist der Property "Name" des Objekts den übergebenen Wert "name" zu.
             Name = name;
 
-            // Weist dem Property "Beschreibung" den übergebenen Wert "beschreibung" zu.
+            // Weist der Property "Beschreibung" den übergebenen Wert "beschreibung" zu.
             Beschreibung = beschreibung;
 
-            // Weist dem Property "Symbol" das übergebene Emoji oder Zeichen zu.
+            // Weist der Property "Symbol" das übergebene Emoji oder Zeichen zu.
             Symbol = symbol;
 
             // Speichert die X-Koordinate auf dem Spielfeld in der Eigenschaft "XPosition".
