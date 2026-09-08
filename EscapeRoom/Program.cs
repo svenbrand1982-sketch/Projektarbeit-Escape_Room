@@ -1,7 +1,7 @@
 using System;
 using Spectre.Console;
 
-namespace EscapeRoom // Kommentare zurück
+namespace EscapeRoom 
 {                      
                        
     internal class Program 
