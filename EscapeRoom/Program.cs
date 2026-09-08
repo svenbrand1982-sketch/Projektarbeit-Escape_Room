@@ -1,370 +1,194 @@
 using System;
 using Spectre.Console;
 
-namespace EscapeRoom // Kommentare zurück
+namespace EscapeRoom 
 {                      
                        
-    internal class Program 
+    internal class Program // Haupt-Einstiegspunkt des Programms
     {
-        static void Main(string[] args)
+        static void Main(string[] args) // Hauptmethode, die beim Start aufgerufen wird
         {
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.OutputEncoding = System.Text.Encoding.UTF8; // Erlaubt die korrekte Ausgabe
+                                                                // von Emojis und UTF8-Zeichen in der Konsole
 
             // Startabfrage über Spectre.Console
-            string spielerName = AnsiConsole.Ask<string>("[bold yellow]Gib deinen Spielernamen ein:[/] ");
-            Spielsteuerung spielsteuerung = new Spielsteuerung(spielerName);
+            string spielerName = AnsiConsole.Ask<string>("[bold yellow]Gib deinen Spielernamen ein:[/] "); // Fragt den Spielernamen über Spectre.Console ab
+            Spielsteuerung spielsteuerung = new Spielsteuerung(spielerName); // BEZIEHUNG: Instanziierung der Spielsteuerung (zentraler Manager)
 
-            bool spielLaeuft = true;
+            bool spielLaeuft = true; // Steuerungsvariable für die Hauptschleife
 
-            while (spielLaeuft && !spielsteuerung.AlleRaeumeGeloest)
+            while (spielLaeuft && !spielsteuerung.AlleRaeumeGeloest) // Hauptspielschleife: Läuft solange das Spiel aktiv ist und noch Räume offen sind 
             {
-                Raum aktuellerRaum = spielsteuerung.AktuellerRaum;
-                Spieler spieler = spielsteuerung.AktuellerSpieler;
+                Raum aktuellerRaum = spielsteuerung.AktuellerRaum; // Holt den derzeit aktiven Raum
+                Spieler spieler = spielsteuerung.AktuellerSpieler; // Holt das Spieler-Objekt
 
                 // UI zeichnen
+                // Zeichnet die obere Kopfzeile mit Raumname, aktueller Raumnummer, Spieler-HP und Spielername
                 Benutzeroberflaeche.ZeichneKopfzeile(aktuellerRaum.Name, spielsteuerung.AktuellerRaumIndex + 1, spieler.Lebenspunkte, spieler.Name);
+                // Zeichnet das 2D-Raster des aktuellen Raums inklusive Spielerfigur und Möbelstücken
                 Benutzeroberflaeche.ZeichneSpielfeld(aktuellerRaum, spieler);
+                // Zeigt die Tabelle mit allen Gegenständen an, die sich aktuell im Inventar des Spielers befinden
                 Benutzeroberflaeche.ZeigeInventar(spieler.SpielInventar);
-
+                // Prüft, ob der Spieler auf einem Möbelstück steht
                 Moebelstueck aktuellesMoebel = aktuellerRaum.HoleMoebelAnPosition(spieler.XPosition, spieler.YPosition);
-                if (aktuellesMoebel != null)
+
+                if (aktuellesMoebel != null)// Falls ein Möbelstück an dieser Position steht
                 {
+                    // Zeigt eine cyanfarbene Textnachricht an, wenn der Spieler direkt auf einem Feld mit einem Möbelstück steht
                     Benutzeroberflaeche.ZeigeNachricht($"Du stehst vor: {aktuellesMoebel.Symbol} {aktuellesMoebel.Name} - {aktuellesMoebel.Beschreibung}", "bold cyan");
                 }
-
+                // Zeigt Steuerungshinweise an
                 Benutzeroberflaeche.ZeigeNachricht("\nSteuerung: [yellow]W, A, S, D[/] Bewegen | [yellow]E[/] Interagieren | [red]Q[/] Beenden", "white");
 
-                ConsoleKeyInfo tastenEingabe = Console.ReadKey(true);
+                ConsoleKeyInfo tastenEingabe = Console.ReadKey(true); // Liest die gedrückte Taste ohne Anzeige ein
 
-                switch (tastenEingabe.Key)
+                switch (tastenEingabe.Key) // Verarbeitet die gedrückte Taste
                 {
-                    case ConsoleKey.W:
+                    case ConsoleKey.W:// Bewegung nach oben
                     case ConsoleKey.UpArrow:
-                        spieler.Bewegen(0, -1, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        spieler.Bewegen(0, -1, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // Verändert Y-Position um -1
                         break;
-                    case ConsoleKey.S:
+                    case ConsoleKey.S:// Bewegung nach unten
                     case ConsoleKey.DownArrow:
-                        spieler.Bewegen(0, 1, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        spieler.Bewegen(0, 1, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // Verändert Y-Position um +1
                         break;
-                    case ConsoleKey.A:
+                    case ConsoleKey.A:// Bewegung nach links
                     case ConsoleKey.LeftArrow:
-                        spieler.Bewegen(-1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        spieler.Bewegen(-1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe);// Verändert X-Position um -1
                         break;
-                    case ConsoleKey.D:
+                    case ConsoleKey.D:// Bewegung nach rechts
                     case ConsoleKey.RightArrow:
-                        spieler.Bewegen(1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe);
+                        spieler.Bewegen(1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // Verändert X-Position um +1
                         break;
-                    case ConsoleKey.E:
-                        if (aktuellesMoebel != null)
+                    case ConsoleKey.E:// Interagieren mit dem aktuellen Feld
+                        if (aktuellesMoebel != null)// Falls ein Möbelstück vorhanden ist
                         {
-                            VerarbeiteInteraktion(aktuellesMoebel, spieler, spielsteuerung, ref spielLaeuft);
+                            VerarbeiteInteraktion(aktuellesMoebel, spieler, spielsteuerung, ref spielLaeuft);// Startet Interaktion
                         }
                         else
                         {
-                            Benutzeroberflaeche.ZeigeNachricht("Hier ist nichts zum Untersuchen.", "grey");
-                            Benutzeroberflaeche.WarteAufTastendruck();
+                            Benutzeroberflaeche.ZeigeNachricht("Hier ist nichts zum Untersuchen.", "grey");// Hinweis bei leerem Feld
+                            Benutzeroberflaeche.WarteAufTastendruck(); // Hält den Programmablauf an und wartet auf
+                                                                       // eine Tasteneingabe des Spielers, bevor der Bildschirm aktualisiert wird
                         }
-                        break;
-                    case ConsoleKey.Q:
-                        spielLaeuft = false;
+                        break; 
+                    case ConsoleKey.Q:// Spiel beenden
+                        spielLaeuft = false; // Bricht die Hauptschleife ab
                         break;
                 }
             }
 
-            AnsiConsole.Clear();
-            if (spielsteuerung.AlleRaeumeGeloest)
+            AnsiConsole.Clear();// Leert den Bildschirm nach Ende der Hauptschleife
+            if (spielsteuerung.AlleRaeumeGeloest)// Prüft, ob das Spiel gewonnen wurde
             {
-                AnsiConsole.Write(new FigletText("Gewonnen!").Color(Color.Green));
+                AnsiConsole.Write(new FigletText("Gewonnen!").Color(Color.Green));// Zeigt Gewinner-Schriftzug an
                 Benutzeroberflaeche.ZeigeNachricht("Du hast alle Räume erfolgreich gemeistert und bist entkommen!", "bold green");
             }
             else
             {
-                Benutzeroberflaeche.ZeigeNachricht("Spiel beendet.", "yellow");
+                Benutzeroberflaeche.ZeigeNachricht("Spiel beendet.", "yellow");// Nachbeendigungstext bei manuellem Beenden
             }
         }
 
         // Interaktions- und Rätsellogik mit Schadensabzug
+        // Verarbeitet Logik für Interaktionen mit Möbeln, Rätseln und Türen
         private static void VerarbeiteInteraktion(Moebelstueck moebel, Spieler spieler, Spielsteuerung spielsteuerung, ref bool spielLaeuft)
         {
-            AnsiConsole.Clear();
+            AnsiConsole.Clear();// Leert den Bildschirm für den Interaktions-Dialog
+            // Gibt eine gelb hervorgehobene Überschrift auf der Konsole aus, die anzeigt, welches Möbelstück gerade untersucht wird
             Benutzeroberflaeche.ZeigeNachricht($"=== UNTERSUCHE: {moebel.Symbol} {moebel.Name} ===", "bold yellow");
 
-            if (moebel.Name.Contains("Tuer") || moebel.Name.Contains("Ausgang"))
+            if (moebel.Name.Contains("Tuer") || moebel.Name.Contains("Ausgang")) // Prüft, ob das Möbelstück eine Tür ist
             {
-                if (spielsteuerung.AktuellerRaum.AlleRaetselGeloest())
+                if (spielsteuerung.AktuellerRaum.AlleRaetselGeloest()) // Tür lässt sich nur öffnen, wenn Raumrätsel gelöst sind
                 {
                     Benutzeroberflaeche.ZeigeNachricht("Alle Rätsel gelöst! Du öffnest die Tür...", "bold green");
-                    Benutzeroberflaeche.WarteAufTastendruck();
-                    bool naechsterRaumErfolgreich = spielsteuerung.GeheZuNaechstemRaum();
-                    if (!naechsterRaumErfolgreich && spielsteuerung.AlleRaeumeGeloest)
+                    Benutzeroberflaeche.WarteAufTastendruck(); // Pausiert die Ausführung und wartet auf einen beliebigen
+                                                               // Tastendruck des Benutzers, bevor es im Code weitergeht
+                    bool naechsterRaumErfolgreich = spielsteuerung.GeheZuNaechstemRaum();// Raum wechseln
+                    if (!naechsterRaumErfolgreich && spielsteuerung.AlleRaeumeGeloest)// Falls es keinen nächsten Raum mehr
+                                                                                      // gibt -> Spiel vorbei !!!
                     {
                         spielLaeuft = false;
                     }
                 }
                 else
-                {
+                {   // Gibt eine rote Warnmeldung aus, dass die Tür verschlossen ist und zuerst alle Rätsel gelöst werden müssen
                     Benutzeroberflaeche.ZeigeNachricht("Die Tür ist verschlossen! Du musst erst alle Rätsel in diesem Raum lösen.", "red");
+                    // Pausiert den Programmablauf und wartet auf einen Tastendruck des Spielers, damit der Hinweistext gelesen werden kann
                     Benutzeroberflaeche.WarteAufTastendruck();
                 }
-                return;
+                return;// Beendet die Interaktionsmethode für Türen
             }
 
-            if (moebel.EnthaltenesRaetsel != null)
+            if (moebel.EnthaltenesRaetsel != null) // Falls ein Rätsel im Möbelstück enthalten ist
             {
-                if (moebel.EnthaltenesRaetsel.IstGeloest)
+                if (moebel.EnthaltenesRaetsel.IstGeloest)// Falls Rätsel bereits gelöst ist
                 {
                     Benutzeroberflaeche.ZeigeNachricht("Dieses Rätsel wurde bereits gelöst.", "grey");
                 }
                 else
-                {
+                {   // Gibt die Frage aus
                     AnsiConsole.MarkupLine($"\n[bold cyan]Rätsel:[/]{Markup.Escape(moebel.EnthaltenesRaetsel.Frage)}");
-                    string eingabe = Benutzeroberflaeche.LeseEingabe("Deine Antwort");
+                    string eingabe = Benutzeroberflaeche.LeseEingabe("Deine Antwort");// Liest Spieler-Antwort ein
 
-                    // Polymorpher Aufruf von PruefeAntwort
+                    // POLYMORPHIE: Ruft die spezifische 'PruefeAntwort'-Methode des jeweiligen Rätseltyps auf
                     if (moebel.EnthaltenesRaetsel.PruefeAntwort(eingabe))
                     {
                         Benutzeroberflaeche.ZeigeNachricht("RICHTIG! Das Rätsel ist gelöst.", "bold green");
-                        moebel.EnthaltenesRaetsel.IstGeloest = true;
+                        moebel.EnthaltenesRaetsel.IstGeloest = true;// Markiert das Rätsel als gelöst
 
-                        if (moebel.EnthaltenesItem != null)
+                        if (moebel.EnthaltenesItem != null)// Übergibt Belohnungs-Item falls vorhanden
                         {
-                            spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
+                            spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);// Item ins Inventar legen
                             Benutzeroberflaeche.ZeigeNachricht($"Gegenstand erhalten: {moebel.EnthaltenesItem.Name} - {moebel.EnthaltenesItem.Beschreibung}", "green");
-                            moebel.EnthaltenesItem = null;
+                            moebel.EnthaltenesItem = null; // Entfernt das Item aus dem Möbelstück
                         }
                     }
-                    else
+                    else // Falsche Antwort
                     {
                         Benutzeroberflaeche.ZeigeNachricht("FALSCH!", "bold red");
-                        Benutzeroberflaeche.ZeigeNachricht(moebel.EnthaltenesRaetsel.StrafText, "red");
+                        Benutzeroberflaeche.ZeigeNachricht(moebel.EnthaltenesRaetsel.StrafText, "red");// Strafftext ausgeben
 
                         // Lebenspunkte abziehen
-                        spieler.Lebenspunkte -= moebel.EnthaltenesRaetsel.SchadenBeiFalsch;
+                        spieler.Lebenspunkte -= moebel.EnthaltenesRaetsel.SchadenBeiFalsch;// Zieht Schadenspunkte vom Spieler ab
                         Benutzeroberflaeche.ZeigeNachricht($"Schaden erlitten: -{moebel.EnthaltenesRaetsel.SchadenBeiFalsch} LP | Verbleibend: {spieler.Lebenspunkte} LP", "yellow");
 
                         // WICHTIG: Hier anhalten, damit der Spieler den Text lesen kann!
                         Benutzeroberflaeche.ZeigeNachricht("\nDrücke eine Taste, um fortzufahren...", "yellow");
                         Benutzeroberflaeche.WarteAufTastendruck();
 
-                        if (spieler.Lebenspunkte <= 0)
+                        if (spieler.Lebenspunkte <= 0) // Game Over Logik - Spieler sinkt mit seinen Lebenspunkten
+                                                       // auf null oder darunter
                         {
                             AnsiConsole.Clear();
-                            AnsiConsole.Write(new FigletText("Game Over").Color(Color.Red));
+                            AnsiConsole.Write(new FigletText("Game Over").Color(Color.Red));// Erstellt und zeichnet einen großen
+                                                                                            // ASCII-Text "Game Over" in roter Schrift
+                            // Gibt eine fettgedruckte, rote Nachricht aus, dass der Spieler verloren hat
                             Benutzeroberflaeche.ZeigeNachricht("Du bist deinen Verletzungen erlegen...", "bold red");
+                            // Pausiert den Programmablauf und wartet auf eine Tasteneingabe des Spielers
                             Benutzeroberflaeche.WarteAufTastendruck();
+                            // Beendet die Konsolenanwendung sofort mit dem Exit-Code 0 (normales Beenden)
                             Environment.Exit(0);
                         }
                     }
                 }
             }
-            else
-            {
+            else// Wird ausgeführt, wenn das Möbelstück weder eine Tür noch ein Rätsel enthält
+            {   // Gibt eine graue Meldung aus, dass sich an diesem Objekt kein Rätsel befindet
                 Benutzeroberflaeche.ZeigeNachricht("Hier gibt es kein Rätsel.", "grey");
+                // Prüft, ob in diesem Möbelstück ein Gegenstand versteckt ist
                 if (moebel.EnthaltenesItem != null)
-                {
+                {   // Fügt den gefundenen Gegenstand dem Inventar des Spielers hinzu
                     spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
+                    // Gibt eine grüne Bestätigungsmeldung mit dem Namen des Gegenstands aus
                     Benutzeroberflaeche.ZeigeNachricht($"Gegenstand gefunden: {moebel.EnthaltenesItem.Name}", "green");
+                    // Entfernt den Gegenstand aus dem Möbelstück, damit er nicht erneut aufgesammelt werden kann
                     moebel.EnthaltenesItem = null;
                 }
             }
-
+            // Wartet auf einen Tastendruck des Spielers, bevor der Bildschirm wieder zum Hauptfeld aktualisiert wird
             Benutzeroberflaeche.WarteAufTastendruck();
         }
     }
 }
-
-/*
- 
-using System;
-using Spectre.Console;
-
-namespace EscapeRoom
-{
-    internal class Program
-    {
-        // Haupt-Einstiegspunkt des Programms
-        static void Main(string[] args)
-        {
-            // Erlaubt die korrekte Ausgabe von Emojis und UTF8-Zeichen in der Konsole
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
-            
-            // Fragt den Spielernamen über Spectre.Console ab
-            string spielerName = AnsiConsole.Ask<string>("[bold yellow]Gib deinen Spielernamen ein:[/] ");
-            
-            // BEZIEHUNG: Instanziierung der Spielsteuerung (zentraler Manager)
-            Spielsteuerung spielsteuerung = new Spielsteuerung(spielerName);
-            
-            bool spielLaeuft = true; // Hauptschleifen-Flag
-            
-            // Hauptspielschleife: Läuft solange das Spiel aktiv ist und noch Räume offen sind
-            while (spielLaeuft && !spielsteuerung.AlleRaeumeGeloest)
-            {
-                Raum aktuellerRaum = spielsteuerung.AktuellerRaum;
-                Spieler spieler = spielsteuerung.AktuellerSpieler;
-                
-                // BEZIEHUNG: Aufrufe der UI-Statik (Zeichnen der grafischen Komponenten)
-                Benutzeroberflaeche.ZeichneKopfzeile(aktuellerRaum.Name, spielsteuerung.AktuellerRaumIndex + 1, spieler.Lebenspunkte, spieler.Name);
-                Benutzeroberflaeche.ZeichneSpielfeld(aktuellerRaum, spieler);
-                Benutzeroberflaeche.ZeigeInventar(spieler.SpielInventar);
-                
-                // Prüft, ob der Spieler gerade auf einem Feld mit einem Möbelstück steht
-                Moebelstueck aktuellesMoebel = aktuellerRaum.HoleMoebelAnPosition(spieler.XPosition, spieler.YPosition);
-                if (aktuellesMoebel != null)
-                {
-                    Benutzeroberflaeche.ZeigeNachricht($"Du stehst vor: {aktuellesMoebel.Symbol} {aktuellesMoebel.Name} - {aktuellesMoebel.Beschreibung}", "bold cyan");
-                }
-                
-                // Zeigt die Steuerungshinweise an
-                Benutzeroberflaeche.ZeigeNachricht("\nSteuerung: [yellow]W, A, S, D[/] Bewegen | [yellow]E[/] Interagieren | [red]Q[/] Beenden", "white");
-                
-                // Liest den nächsten Tastenanschlag ohne Zeichenanzeige ein
-                ConsoleKeyInfo tastenEingabe = Console.ReadKey(true);
-                
-                // Verarbeitet die Tasten-Eingabe des Spielers
-                switch (tastenEingabe.Key)
-                {
-                    case ConsoleKey.W:
-                    case ConsoleKey.UpArrow:
-                        spieler.Bewegen(0, -1, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // nach oben
-                        break;
-                    case ConsoleKey.S:
-                    case ConsoleKey.DownArrow:
-                        spieler.Bewegen(0, 1, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // nach unten
-                        break;
-                    case ConsoleKey.A:
-                    case ConsoleKey.LeftArrow:
-                        spieler.Bewegen(-1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // nach links
-                        break;
-                    case ConsoleKey.D:
-                    case ConsoleKey.RightArrow:
-                        spieler.Bewegen(1, 0, aktuellerRaum.Breite, aktuellerRaum.Hoehe); // nach rechts
-                        break;
-                    case ConsoleKey.E: // Interagieren
-                        if (aktuellesMoebel != null)
-                        {
-                            // Startet den Interaktions- und Rätseldialog
-                            VerarbeiteInteraktion(aktuellesMoebel, spieler, spielsteuerung, ref spielLaeuft);
-                        }
-                        else
-                        {
-                            Benutzeroberflaeche.ZeigeNachricht("Hier ist nichts zum Untersuchen.", "grey");
-                            Benutzeroberflaeche.WarteAufTastendruck();
-                        }
-                        break;
-                    case ConsoleKey.Q: // Beenden
-                        spielLaeuft = false; // Bricht die Schleife ab
-                        break;
-                }
-            }
-            
-            // Ende des Spiels: Bildschirm aufräumen und Ergebnis anzeigen
-            AnsiConsole.Clear();
-            if (spielsteuerung.AlleRaeumeGeloest)
-            {
-                AnsiConsole.Write(new FigletText("Gewonnen!").Color(Color.Green));
-                Benutzeroberflaeche.ZeigeNachricht("Du hast alle Räume erfolgreich gemeistert und bist entkommen!", "bold green");
-            }
-            else
-            {
-                Benutzeroberflaeche.ZeigeNachricht("Spiel beendet.", "yellow");
-            }
-        }
-
-        // Verarbeitet Interaktionen mit Möbelstücken (Rätsel lösen, Items aufnehmen, Räume wechseln)
-        private static void VerarbeiteInteraktion(Moebelstueck moebel, Spieler spieler, Spielsteuerung spielsteuerung, ref bool spielLaeuft)
-        {
-            AnsiConsole.Clear(); // Bildschirm zur Interaktion leeren
-            Benutzeroberflaeche.ZeigeNachricht($"=== UNTERSUCHE: {moebel.Symbol} {moebel.Name} ===", "bold yellow");
-
-            // Fall 1: Interaktion mit Türen/Ausgängen
-            if (moebel.Name.Contains("Tuer") || moebel.Name.Contains("Ausgang"))
-            {
-                if (spielsteuerung.AktuellerRaum.AlleRaetselGeloest())
-                {
-                    Benutzeroberflaeche.ZeigeNachricht("Alle Rätsel gelöst! Du öffnest die Tür...", "bold green");
-                    Benutzeroberflaeche.WarteAufTastendruck();
-                    
-                    bool naechsterRaumErfolgreich = spielsteuerung.GeheZuNaechstemRaum();
-                    if (!naechsterRaumErfolgreich && spielsteuerung.AlleRaeumeGeloest)
-                    {
-                        spielLaeuft = false; // Alle Räume geschafft -> Sieg
-                    }
-                }
-                else
-                {
-                    Benutzeroberflaeche.ZeigeNachricht("Die Tür ist verschlossen! Du musst erst alle Rätsel in diesem Raum lösen.", "red");
-                    Benutzeroberflaeche.WarteAufTastendruck();
-                }
-                return;
-            }
-
-            // Fall 2: Möbelstück enthält ein Rätsel
-            if (moebel.EnthaltenesRaetsel != null)
-            {
-                if (moebel.EnthaltenesRaetsel.IstGeloest)
-                {
-                    Benutzeroberflaeche.ZeigeNachricht("Dieses Rätsel wurde bereits gelöst.", "grey");
-                }
-                else
-                {
-                    // Rätselfrage anzeigen
-                    AnsiConsole.MarkupLine($"\n[bold cyan]Rätsel:[/] {Markup.Escape(moebel.EnthaltenesRaetsel.Frage)}");
-                    string eingabe = Benutzeroberflaeche.LeseEingabe("Deine Antwort");
-
-                    // BEZIEHUNG: Polymorpher Aufruf von PruefeAntwort
-                    // Je nach Subklasse (Wort-, Zahlen- oder Coderaetsel) wird die passende Logik ausgeführt
-                    if (moebel.EnthaltenesRaetsel.PruefeAntwort(eingabe))
-                    {
-                        Benutzeroberflaeche.ZeigeNachricht("RICHTIG! Das Rätsel ist gelöst.", "bold green");
-                        moebel.EnthaltenesRaetsel.IstGeloest = true; // Status umstellen
-
-                        // Falls das Möbelstück ein Item enthält, erhält es der Spieler
-                        if (moebel.EnthaltenesItem != null)
-                        {
-                            spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
-                            Benutzeroberflaeche.ZeigeNachricht($"Gegenstand erhalten: {moebel.EnthaltenesItem.Name} - {moebel.EnthaltenesItem.Beschreibung}", "green");
-                            moebel.EnthaltenesItem = null; // Item aus dem Möbel entfernen
-                        }
-                    }
-                    else
-                    {
-                        // Falsche Antwort -> Strafe und Lebenspunkteabzug
-                        Benutzeroberflaeche.ZeigeNachricht("FALSCH!", "bold red");
-                        Benutzeroberflaeche.ZeigeNachricht(moebel.EnthaltenesRaetsel.StrafText, "red");
-
-                        spieler.Lebenspunkte -= moebel.EnthaltenesRaetsel.SchadenBeiFalsch; // Schaden berechnen
-                        Benutzeroberflaeche.ZeigeNachricht($"Schaden erlitten: -{moebel.EnthaltenesRaetsel.SchadenBeiFalsch} LP | Verbleibend: {spieler.Lebenspunkte} LP", "yellow");
-
-                        Benutzeroberflaeche.ZeigeNachricht("\nDrücke eine Taste, um fortzufahren...", "yellow");
-                        Benutzeroberflaeche.WarteAufTastendruck();
-
-                        // Niederlage-Bedingung: 0 HP erreicht
-                        if (spieler.Lebenspunkte <= 0)
-                        {
-                            AnsiConsole.Clear();
-                            AnsiConsole.Write(new FigletText("Game Over").Color(Color.Red));
-                            Benutzeroberflaeche.ZeigeNachricht("Du bist deinen Verletzungen erlegen...", "bold red");
-                            Benutzeroberflaeche.WarteAufTastendruck();
-                            Environment.Exit(0); // Beendet die Konsolen-Anwendung vollständig
-                        }
-                    }
-                }
-            }
-            else
-            {
-                // Fall 3: Möbelstück hat kein Rätsel, aber evtl. einen Gegenstand
-                Benutzeroberflaeche.ZeigeNachricht("Hier gibt es kein Rätsel.", "grey");
-                if (moebel.EnthaltenesItem != null)
-                {
-                    spieler.SpielInventar.Hinzufuegen(moebel.EnthaltenesItem);
-                    Benutzeroberflaeche.ZeigeNachricht($"Gegenstand gefunden: {moebel.EnthaltenesItem.Name}", "green");
-                    moebel.EnthaltenesItem = null;
-                }
-            }
-
-            Benutzeroberflaeche.WarteAufTastendruck(); // Abschließende Pause vor der UI-Aktualisierung
-        }
-    }
-}
-
-*/
